@@ -39,7 +39,7 @@ export function generateOptimizationRecipe(
   // 2. Build Safety Boundaries Section
   const safetySection = `
 ## 🔒 Safety Boundaries (Mandatory for AI Agents)
-- **Secrets & Credentials :** NEVER commit, print, or log real secrets, private keys (\`*.p8\`, \`*.pem\`, \`*.key\`), or credentials from environment files (\`.env*\`).
+- **Zero Secret Exposure & Copying :** NEVER commit, print, log, copy, or duplicate real secrets, API keys, private keys (\`*.p8\`, \`*.pem\`, \`*.key\`), or environment files (\`.env*\`). Never transfer \`.env\` files or real API keys between projects or services. Always use \`.env.example\` with placeholder values.
 - **Destructive Commands :** NEVER execute destructive database or filesystem operations without explicit user consent.
 - **Production Isolation :** Always verify that environment targets development or local mock before executing mutations.
 `.trim();
