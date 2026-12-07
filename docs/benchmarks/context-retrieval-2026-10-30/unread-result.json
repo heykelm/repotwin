@@ -1,0 +1,38 @@
+{
+  "note": "Experimental candidates, not a verified root cause; inspect more if needed.",
+  "failureTests": [
+    "__tests__/services/serviceRequestInboxUnread.test.js"
+  ],
+  "symbols": [
+    "resetServiceRequestInboxUnread"
+  ],
+  "snippets": [
+    {
+      "file": "__tests__/services/serviceRequestInboxUnread.test.js",
+      "reason": "failing test + test stack location",
+      "line": 24,
+      "fromLine": 19,
+      "excerpt": "19:     userDoc.mockClear();\n20:     update.mockClear();\n21: \n22:     await resetServiceRequestInboxUnread(readerId, 10, 'candidate-id');\n23: \n24:     expect(userDoc).toHaveBeenCalledWith(readerId);\n25:     expect(entryDoc).toHaveBeenCalledWith('SR-10_candidate-id');\n26:     expect(update).toHaveBeenCalledWith({ unread_count: 0 });\n27:   }\n28: });\n29: ",
+      "truncated": false
+    },
+    {
+      "file": "src/services/serviceRequestNotifications.js",
+      "reason": "direct import from failing test + source location in diagnostic",
+      "line": 588,
+      "fromLine": 583,
+      "excerpt": "583:     const entryId = `SR-${requestId}_${userId}`;\n584:     await firestore.collection('user_inboxes').doc(userId).collection('entries').doc(entryId).set({\n585:       unread_count: 0,\n586:     }, { merge: true });\n587:   } catch (err) {\n588:     console.warn('[resetServiceRequestInboxUnread] Firestore inbox reset warning:', err.message);\n589:   }\n590: }\n591: ",
+      "truncated": false
+    },
+    {
+      "file": "src/routes/serviceRequests.js",
+      "reason": "caller/reference of test symbol",
+      "line": 2123,
+      "fromLine": 2118,
+      "excerpt": "2118:     const senderRole = reader.requester ? 'artisan' : 'requester';\n2119:     const result = await db.query(`UPDATE service_request_messages SET read_at=now()\n2120:       WHERE request_id=$1 AND conversation_id=$2 AND sender_role=$3 AND id<=$4 AND read_at IS NULL`,\n2121:       [request.id, conversation.id, senderRole, throughId]);\n2122:     if (reader.userId) {\n2123:       await resetServiceRequestInboxUnread(reader.userId, request.id);\n2124:     }\n2125:     return { read: true, updated: result.rowCount };\n2126:   });\n2127: \n2128:   async function optimizePhoto(bytes) {\n2129:     if (bytes.length > 4 * 1024 * 1024) throw new RequestError(400, 'Photo limitée à 4 Mo.');\n2130:     const metadata = await sharp(bytes).metadata();\n2131:     if (!['jpeg','png','webp','heif','heic'].includes(metadata.format) || !metadata.width || !metadata.height || metadata.width*metadata.height > 25_000_000) {\n2132:       throw new RequestError(400, 'Photo trop grande ou format non autorisé.');\n2133:",
+      "truncated": true
+    }
+  ],
+  "scannedSourceFiles": 147,
+  "scannedBytes": 2051144,
+  "elapsedMs": 32.78
+}

@@ -1,0 +1,55 @@
+✖ fanout reaches distinct recipients (1.147083ms)
+✖ retry can add a recipient (0.115417ms)
+✔ repeat is idempotent (0.103375ms)
+✔ dedupe exact recipients (0.637917ms)
+✔ payload preserves event (0.081625ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 3
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.998667
+
+✖ failing tests:
+
+test at test/dispatch.test.mjs:6:1
+✖ fanout reaches distinct recipients (1.147083ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  1 !== 2
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification-assisted/test/dispatch.test.mjs:6:124)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/dispatch.test.mjs:7:1
+✖ retry can add a recipient (0.115417ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification-assisted/test/dispatch.test.mjs:7:150)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

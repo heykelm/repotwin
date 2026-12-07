@@ -1,0 +1,58 @@
+  console.log
+    [Email Service] 🔇 Skipping non-critical email 'service-request-radar-review' (recipient muted emails) to artisan@example.test
+
+      at sendEmail (src/services/email/index.js:111:21)
+
+  console.warn
+    [Email Service] Could not check emails_muted preference: database temporarily unavailable
+
+      115 |       } catch (muteErr) {
+      116 |         // Do not send non-critical emails when the recipient preference is unavailable.
+    > 117 |         console.warn('[Email Service] Could not check emails_muted preference:', muteErr.message);
+          |                 ^
+      118 |         return { success: false, error: 'Email preference unavailable' };
+      119 |       }
+      120 |     }
+
+      at sendEmail (src/services/email/index.js:117:17)
+      at Object.<anonymous> (__tests__/services/emailNotificationPreference.test.js:51:5)
+
+  console.log
+    [Email Service] ✅ Email sent successfully to artisan@example.test (template: service-request-radar-review, messageId: test-message)
+
+      at sendEmail (src/services/email/index.js:190:13)
+
+(node:38699) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS __tests__/services/clientEmailTemplates.test.js
+  Client Email Templates - Modernized Shadcn UI & PO Requirements
+    1. client-request-confirmed
+      ✓ renders with Shadcn card, reference, trade badge and durable return trace (4 ms)
+    2. client-intervention-accepted
+      ✓ renders artisan details card, contact info and durable trace (11 ms)
+    3. client-completion-requested
+      ✓ renders validation steps and clear CTA (1 ms)
+    4. client-intervention-completed
+      ✓ renders completed invoice/recap, safe currency formatting, and does not contain broken /survey url (2 ms)
+    5. client-intervention-cancelled
+      ✓ renders cancellation reassurance, national scope compliance (no Côte d'Azur restriction), and durable trace
+    6. client-activity-notification
+      ✓ renders message alert with reference, trade, preview text and mobile store badges (1 ms)
+
+PASS __tests__/services/emailNotificationPreference.test.js
+  email notification preference
+    ✓ does not send a Radar reminder when emails are muted (8 ms)
+    ✓ does not send when the preference cannot be checked (1 ms)
+    ✓ sends the reminder when emails are enabled (2 ms)
+
+PASS __tests__/services/interventionNotificationMessage.test.js
+  intervention notification presentation
+    ✓ routes available interventions to the marketplace with a safe fallback (1 ms)
+    ✓ routes lifecycle updates to intervention detail
+    ✓ preserves an explicit business message
+
+Test Suites: 3 passed, 3 total
+Tests:       12 passed, 12 total
+Snapshots:   0 total
+Time:        0.192 s
+Ran all test suites within paths "__tests__/services/emailNotificationPreference.test.js", "__tests__/services/clientEmailTemplates.test.js", "__tests__/services/interventionNotificationMessage.test.js".

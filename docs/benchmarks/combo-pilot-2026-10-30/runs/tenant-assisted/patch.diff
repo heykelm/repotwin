@@ -1,0 +1,10 @@
+diff --git a/src/policy.mjs b/src/policy.mjs
+index 3ebfecc..ec9bedf 100644
+--- a/src/policy.mjs
++++ b/src/policy.mjs
+@@ -1,4 +1,4 @@
+ import { sameTenant } from './identity.mjs';
+ import { isAdmin } from './roles.mjs';
+ import { shared } from './sharing.mjs';
+-export function readable(actor,doc) { return isAdmin(actor) || sameTenant(actor,doc) && (doc.ownerId === actor.id || shared(doc)); }
++export function readable(actor,doc) { return sameTenant(actor,doc) && (isAdmin(actor) || doc.ownerId === actor.id || shared(doc)); }

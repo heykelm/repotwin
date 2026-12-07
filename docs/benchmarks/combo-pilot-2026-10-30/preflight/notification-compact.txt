@@ -1,0 +1,6 @@
+{
+  "run": 2,
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: fanout reaches distinct recipients\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification/test/dispatch.test.mjs:6\nError: Expected values to be strictly equal:\nDiff:\n- expected: 2\n+ received: 1\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification/test/dispatch.test.mjs:6:124)\n  at Test.runInAsyncScope (node:async_hooks:227:14)\n[Failure 2] Test: retry can add a recipient\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification/test/dispatch.test.mjs:7\nError: Expected values to be strictly equal:\nDiff:\n- expected: 1\n+ received: 0\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification/test/dispatch.test.mjs:7:150)\n  at Test.runInAsyncScope (node:async_hooks:227:14)",
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/combo-pilot-2026-10-30/runner.mjs get-log 2 0 80"
+}

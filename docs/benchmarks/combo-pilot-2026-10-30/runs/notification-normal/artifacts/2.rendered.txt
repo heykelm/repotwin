@@ -1,0 +1,13 @@
+✔ fanout reaches distinct recipients (0.805833ms)
+✔ retry can add a recipient (0.082708ms)
+✔ repeat is idempotent (0.076667ms)
+✔ dedupe exact recipients (0.633834ms)
+✔ payload preserves event (0.08075ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 44.129667

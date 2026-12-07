@@ -1,0 +1,93 @@
+✔ physical order 1000 cents (1.25375ms)
+✔ physical order 2400 cents (0.095125ms)
+✔ physical order 4999 cents (0.060458ms)
+✔ physical order 5000 cents (0.057166ms)
+✔ physical order 6499 cents (0.073542ms)
+✔ physical order 7000 cents (0.05875ms)
+✔ physical order 7499 cents (0.056125ms)
+✔ physical order 7500 cents (0.052167ms)
+✔ physical order 7501 cents (0.070083ms)
+✔ physical order 8000 cents (0.094833ms)
+✔ physical order 9999 cents (0.051083ms)
+✔ physical order 12000 cents (0.053542ms)
+✔ physical order 15000 cents (0.039ms)
+✔ two units at 2500 cents (0.043917ms)
+✔ two units at 4000 cents (0.0745ms)
+✔ two units at 5000 cents (0.054333ms)
+✔ two units at 7400 cents (0.589375ms)
+✔ two units at 7500 cents (0.042208ms)
+✔ two units at 8000 cents (0.030125ms)
+✔ gift card 1000 cents (0.0265ms)
+✔ gift card 5000 cents (0.024667ms)
+✔ gift card 10000 cents (0.024209ms)
+✔ coupon keeps subtotal above threshold (0.02425ms)
+✔ coupon keeps subtotal below threshold (0.023958ms)
+✖ coupon crosses free-delivery threshold (0.928709ms)
+✖ mixed cart coupon crosses threshold (0.165459ms)
+✔ mixed cart keeps free delivery (0.038167ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 54.928208
+
+✖ failing tests:
+
+test at test/pricing.test.mjs:29:1
+✖ coupon crosses free-delivery threshold (0.928709ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      merchandiseCents: 7200,
+  +   shippingCents: 0,
+  +   totalCents: 7200
+  -   shippingCents: 750,
+  -   totalCents: 7950
+    }
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/normal/test/pricing.test.mjs:29:61)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { merchandiseCents: 7200, shippingCents: 0, totalCents: 7200 },
+    expected: { merchandiseCents: 7200, shippingCents: 750, totalCents: 7950 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/pricing.test.mjs:30:1
+✖ mixed cart coupon crosses threshold (0.165459ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      merchandiseCents: 10220,
+  +   shippingCents: 0,
+  +   totalCents: 10220
+  -   shippingCents: 750,
+  -   totalCents: 10970
+    }
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/normal/test/pricing.test.mjs:30:58)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { merchandiseCents: 10220, shippingCents: 0, totalCents: 10220 },
+    expected: { merchandiseCents: 10220, shippingCents: 750, totalCents: 10970 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

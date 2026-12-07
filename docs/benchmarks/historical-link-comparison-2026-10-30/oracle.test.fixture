@@ -1,0 +1,13 @@
+import { beforeEach,expect,jest,test } from '@jest/globals';
+const send=jest.fn(async()=>({success:true})),queue=jest.fn(async()=>{});
+jest.unstable_mockModule('../../src/services/notifications.js',()=>({sendNotification:send}));
+jest.unstable_mockModule('../../src/services/notificationOutbox.js',()=>({enqueueEmailDelivery:queue,processNotificationOutbox:jest.fn(async()=>{})}));
+jest.unstable_mockModule('../../src/services/push.js',()=>({getFirebaseAdmin:async()=>null}));
+const {notifyServiceRequestActivity}=await import('../../src/services/serviceRequestNotifications.js');
+beforeEach(()=>{send.mockClear();queue.mockClear();});
+function dbFor(token) { return {query:jest.fn(async sql=>{if(sql.includes('FROM service_requests'))return {rows:[{id:42,creator_user_id:null,assigned_artisan_id:'artisan',contact_email:'test@example.test',contact_name:'Test Person',trade:'plumber',address:'Nice',...(/\br\.public_token\s*[,\s]/.test(sql)?{public_token:token}:{})}]};if(sql.includes('FROM artisans'))return {rows:[{company_name:'Example'}]};return {rows:[]};})}; }
+const activity={requestId:42,conversationId:5,senderUserId:'artisan',senderRole:'artisan',eventKey:'e',type:'SERVICE_REQUEST_MESSAGE'};
+test('selects token and uses it for guest URL',async()=>{const db=dbFor('fake-token');await notifyServiceRequestActivity(db,activity);expect(db.query.mock.calls[0][0]).toMatch(/\br\.public_token\s*[,\s]/);expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://services.nicehub.app/demande/fake-token');});
+test('uses old intervention URL when token absent',async()=>{await notifyServiceRequestActivity(dbFor(null),activity);expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://services.nicehub.app/intervention/42');});
+test('honors explicitly supplied URL',async()=>{await notifyServiceRequestActivity(dbFor('fake-token'),{...activity,trackUrl:'https://example.test/custom'});expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://example.test/custom');});
+test('does not email a requester for their own message',async()=>{await notifyServiceRequestActivity(dbFor('fake-token'),{...activity,senderUserId:null,senderRole:'requester'});expect(queue).not.toHaveBeenCalled();});

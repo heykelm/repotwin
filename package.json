@@ -1,7 +1,7 @@
 {
   "name": "repotwin",
-  "version": "0.3.1",
-  "description": "Experimental optimization and diagnostic platform for Git repositories and AI coding agents",
+  "version": "0.3.2-dev.0",
+  "description": "Empirical AI coding-agent harness & MCP server: audit repository instructions, verify changes in isolated Git worktrees, and compact test logs.",
   "type": "module",
   "bin": {
     "repotwin": "dist/index.js"
@@ -30,11 +30,17 @@
     "node": ">=22.12.0"
   },
   "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
     "ai-agents",
-    "git",
+    "agents-md",
+    "context-engineering",
+    "git-worktree",
     "repository-optimization",
     "claude-code",
     "cursor",
+    "codex",
     "benchmark"
   ],
   "author": "Heykel Mannai",

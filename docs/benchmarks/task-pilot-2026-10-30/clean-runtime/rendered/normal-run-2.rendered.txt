@@ -1,0 +1,35 @@
+✔ physical order 1000 cents (0.774083ms)
+✔ physical order 2400 cents (0.065042ms)
+✔ physical order 4999 cents (0.066083ms)
+✔ physical order 5000 cents (0.073541ms)
+✔ physical order 6499 cents (0.064708ms)
+✔ physical order 7000 cents (0.054625ms)
+✔ physical order 7499 cents (0.058875ms)
+✔ physical order 7500 cents (0.041833ms)
+✔ physical order 7501 cents (0.066875ms)
+✔ physical order 8000 cents (0.093625ms)
+✔ physical order 9999 cents (0.053458ms)
+✔ physical order 12000 cents (0.060792ms)
+✔ physical order 15000 cents (0.035667ms)
+✔ two units at 2500 cents (0.035792ms)
+✔ two units at 4000 cents (0.088917ms)
+✔ two units at 5000 cents (0.056625ms)
+✔ two units at 7400 cents (0.071291ms)
+✔ two units at 7500 cents (0.129833ms)
+✔ two units at 8000 cents (0.043833ms)
+✔ gift card 1000 cents (0.030292ms)
+✔ gift card 5000 cents (0.029459ms)
+✔ gift card 10000 cents (0.026791ms)
+✔ coupon keeps subtotal above threshold (0.025791ms)
+✔ coupon keeps subtotal below threshold (0.023416ms)
+✔ coupon crosses free-delivery threshold (0.023ms)
+✔ mixed cart coupon crosses threshold (0.023667ms)
+✔ mixed cart keeps free delivery (0.025583ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 49.964625

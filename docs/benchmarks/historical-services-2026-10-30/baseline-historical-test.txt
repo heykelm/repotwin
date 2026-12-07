@@ -1,0 +1,42 @@
+  console.warn
+    [resetServiceRequestInboxUnread] Firestore inbox reset warning: admin.firestore is not a function
+
+      586 |     }, { merge: true });
+      587 |   } catch (err) {
+    > 588 |     console.warn('[resetServiceRequestInboxUnread] Firestore inbox reset warning:', err.message);
+          |             ^
+      589 |   }
+      590 | }
+      591 |
+
+      at resetServiceRequestInboxUnread (src/services/serviceRequestNotifications.js:588:13)
+      at Object.<anonymous> (__tests__/services/serviceRequestInboxUnread.test.js:22:11)
+
+(node:53733) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL __tests__/services/serviceRequestInboxUnread.test.js
+  ✕ reading a candidate thread clears the same inbox entry for both participants (11 ms)
+
+  ● reading a candidate thread clears the same inbox entry for both participants
+
+    expect(jest.fn()).toHaveBeenCalledWith(...expected)
+
+    Expected: "creator-id"
+
+    Number of calls: 0
+
+      22 |     await resetServiceRequestInboxUnread(readerId, 10, 'candidate-id');
+      23 |
+    > 24 |     expect(userDoc).toHaveBeenCalledWith(readerId);
+         |                     ^
+      25 |     expect(entryDoc).toHaveBeenCalledWith('SR-10_candidate-id');
+      26 |     expect(update).toHaveBeenCalledWith({ unread_count: 0 });
+      27 |   }
+
+      at Object.<anonymous> (__tests__/services/serviceRequestInboxUnread.test.js:24:21)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 total
+Snapshots:   0 total
+Time:        0.154 s
+Ran all test suites within paths "__tests__/services/serviceRequestInboxUnread.test.js".

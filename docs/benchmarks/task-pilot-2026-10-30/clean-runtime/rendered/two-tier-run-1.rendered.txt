@@ -1,0 +1,32 @@
+{
+  "run": 1,
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: coupon crosses free-delivery threshold\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:29\nError: Expected values to be strictly deep-equal:\nDiff:\n  + actual - expected\n\n    {\n      merchandiseCents: 7200,\n  +   shippingCents: 0,\n  +   totalCents: 7200\n  -   shippingCents: 750,\n  -   totalCents: 7950\n    }\n\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:29:61)\n  at Test.runInAsyncScope (node:async_hooks:227:14)\n[Failure 2] Test: mixed cart coupon crosses threshold\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:30\nError: Expected values to be strictly deep-equal:\nDiff:\n  + actual - expected\n\n    {\n      merchandiseCents: 10220,\n  +   shippingCents: 0,\n  +   totalCents: 10220\n  -   shippingCents: 750,\n  -   totalCents: 10970\n    }\n\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:30:58)\n  at Test.runInAsyncScope (node:async_hooks:227:14)",
+  "extractedFailures": [
+    {
+      "testName": "coupon crosses free-delivery threshold",
+      "stackSnippet": [
+        "at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:29:61)",
+        "at Test.runInAsyncScope (node:async_hooks:227:14)"
+      ],
+      "file": "///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs",
+      "line": 29,
+      "message": "Expected values to be strictly deep-equal:",
+      "diff": "  + actual - expected\n\n    {\n      merchandiseCents: 7200,\n  +   shippingCents: 0,\n  +   totalCents: 7200\n  -   shippingCents: 750,\n  -   totalCents: 7950\n    }\n"
+    },
+    {
+      "testName": "mixed cart coupon crosses threshold",
+      "stackSnippet": [
+        "at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs:30:58)",
+        "at Test.runInAsyncScope (node:async_hooks:227:14)"
+      ],
+      "file": "///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier/test/pricing.test.mjs",
+      "line": 30,
+      "message": "Expected values to be strictly deep-equal:",
+      "diff": "  + actual - expected\n\n    {\n      merchandiseCents: 10220,\n  +   shippingCents: 0,\n  +   totalCents: 10220\n  -   shippingCents: 750,\n  -   totalCents: 10970\n    }\n"
+    }
+  ],
+  "logHandle": 1,
+  "retainedTruncated": false,
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs get-log 1 <offset> <limit>"
+}

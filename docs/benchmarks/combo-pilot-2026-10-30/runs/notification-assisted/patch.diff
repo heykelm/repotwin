@@ -1,0 +1,7 @@
+diff --git a/src/key.mjs b/src/key.mjs
+index dd9cb9b..34c8184 100644
+--- a/src/key.mjs
++++ b/src/key.mjs
+@@ -1 +1 @@
+-export const deliveryKey = (eventId, recipient) => eventId;
++export const deliveryKey = (eventId, recipient) => JSON.stringify([eventId, recipient]);

@@ -1,0 +1,454 @@
+{
+  "benchmark": "RepoTwin full MCP response, local provider-free",
+  "generatedAt": "2026-10-29T23:05:31.973Z",
+  "node": "v24.22.1",
+  "sourceRevision": "cc20644",
+  "sourceSha256": {
+    "src/mcp/server.ts": "7e3178a1ee19a2fb1e147f789cf9647efe8cb677a69663530cf8132d4f824d47",
+    "src/verification/compact-sieve.ts": "f666f79d2033afb8b23338bcb0dfcb852cd624dab286946425cf746acc3b0cba"
+  },
+  "tokenizer": "No provider tokenizer used; estimatedTokens4Chars is ceil(JavaScript UTF-16 characters/4), not billed tokens.",
+  "sameRunMethod": "Matched raw payload derived from the actual compact MCP response by applying the current server noncompact field mapping; independent noncompact MCP call validates the real shape but runs the command again.",
+  "rows": [
+    {
+      "name": "success",
+      "kind": "test",
+      "command": "node --test suite.test.cjs",
+      "status": "passed",
+      "outputTruncated": false,
+      "diagnosticChecks": [],
+      "diagnosticsAfterCaptureLimit": [],
+      "capturedRawOutput": {
+        "characters": 0,
+        "utf8Bytes": 0
+      },
+      "compactSummaryOutput": null,
+      "extractedFailureCount": 0,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 665,
+          "utf8Bytes": 665,
+          "estimatedTokens4Chars": 167
+        },
+        "rawFullResponse": {
+          "characters": 666,
+          "utf8Bytes": 666,
+          "estimatedTokens4Chars": 167
+        },
+        "deltaBytes": -1,
+        "deltaEstimatedTokens": 0,
+        "sameCapturedCommandOutput": true,
+        "compactRawOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "rawModeOutputSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "durationMs": {
+          "compact": 270,
+          "raw": 307
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 665,
+          "utf8Bytes": 665,
+          "estimatedTokens4Chars": 167
+        },
+        "rawFullResponse": {
+          "characters": 666,
+          "utf8Bytes": 666,
+          "estimatedTokens4Chars": 167
+        },
+        "deltaBytes": -1,
+        "deltaEstimatedTokens": 0
+      }
+    },
+    {
+      "name": "assertion",
+      "kind": "test",
+      "command": "node --test suite.test.cjs",
+      "status": "failed",
+      "outputTruncated": false,
+      "diagnosticChecks": [
+        {
+          "sentinel": "authorization rejects wrong status",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "401",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "200",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        }
+      ],
+      "diagnosticsAfterCaptureLimit": [],
+      "capturedRawOutput": {
+        "characters": 985,
+        "utf8Bytes": 1007
+      },
+      "compactSummaryOutput": {
+        "characters": 771,
+        "utf8Bytes": 773,
+        "estimatedTokens4Chars": 193
+      },
+      "extractedFailureCount": 3,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 3708,
+          "utf8Bytes": 3732,
+          "estimatedTokens4Chars": 927
+        },
+        "rawFullResponse": {
+          "characters": 1787,
+          "utf8Bytes": 1809,
+          "estimatedTokens4Chars": 447
+        },
+        "deltaBytes": 1923,
+        "deltaEstimatedTokens": 480,
+        "sameCapturedCommandOutput": false,
+        "compactRawOutputSha256": "2693e2cd4ef582129c7189373998747c66aa8d638195ca933dc7963300460a2f",
+        "rawModeOutputSha256": "80e69ed640831f8cc08c31dee50a49054c21c229847451ae28ff5dca66833ebf",
+        "durationMs": {
+          "compact": 259,
+          "raw": 254
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 3708,
+          "utf8Bytes": 3732,
+          "estimatedTokens4Chars": 927
+        },
+        "rawFullResponse": {
+          "characters": 1788,
+          "utf8Bytes": 1810,
+          "estimatedTokens4Chars": 447
+        },
+        "deltaBytes": 1922,
+        "deltaEstimatedTokens": 480
+      }
+    },
+    {
+      "name": "multiline",
+      "kind": "test",
+      "command": "node --test suite.test.cjs",
+      "status": "failed",
+      "outputTruncated": false,
+      "diagnosticChecks": [
+        {
+          "sentinel": "profile object is complete",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "viewer",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "admin",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "region",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        }
+      ],
+      "diagnosticsAfterCaptureLimit": [],
+      "capturedRawOutput": {
+        "characters": 1254,
+        "utf8Bytes": 1276
+      },
+      "compactSummaryOutput": {
+        "characters": 815,
+        "utf8Bytes": 817,
+        "estimatedTokens4Chars": 204
+      },
+      "extractedFailureCount": 3,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 4017,
+          "utf8Bytes": 4041,
+          "estimatedTokens4Chars": 1005
+        },
+        "rawFullResponse": {
+          "characters": 2072,
+          "utf8Bytes": 2094,
+          "estimatedTokens4Chars": 518
+        },
+        "deltaBytes": 1947,
+        "deltaEstimatedTokens": 487,
+        "sameCapturedCommandOutput": false,
+        "compactRawOutputSha256": "a017c4bad7afd8c85145c352bf316fc288b738aba589722b41093dd6d140ab59",
+        "rawModeOutputSha256": "6f76d892bca045107556a90ff646ab8488842eda2059872fa70c0f31ad6ed558",
+        "durationMs": {
+          "compact": 268,
+          "raw": 254
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 4017,
+          "utf8Bytes": 4041,
+          "estimatedTokens4Chars": 1005
+        },
+        "rawFullResponse": {
+          "characters": 2067,
+          "utf8Bytes": 2089,
+          "estimatedTokens4Chars": 517
+        },
+        "deltaBytes": 1952,
+        "deltaEstimatedTokens": 488
+      }
+    },
+    {
+      "name": "multiple-errors",
+      "kind": "test",
+      "command": "node --test suite.test.cjs",
+      "status": "failed",
+      "outputTruncated": false,
+      "diagnosticChecks": [
+        {
+          "sentinel": "first sentinel",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "second sentinel",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "third sentinel",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "ALPHA_ACTUAL",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "BETA_ACTUAL",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "GAMMA_ACTUAL",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        }
+      ],
+      "diagnosticsAfterCaptureLimit": [],
+      "capturedRawOutput": {
+        "characters": 3045,
+        "utf8Bytes": 3075
+      },
+      "compactSummaryOutput": {
+        "characters": 2053,
+        "utf8Bytes": 2055,
+        "estimatedTokens4Chars": 514
+      },
+      "extractedFailureCount": 7,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 8777,
+          "utf8Bytes": 8809,
+          "estimatedTokens4Chars": 2195
+        },
+        "rawFullResponse": {
+          "characters": 3909,
+          "utf8Bytes": 3939,
+          "estimatedTokens4Chars": 978
+        },
+        "deltaBytes": 4870,
+        "deltaEstimatedTokens": 1217,
+        "sameCapturedCommandOutput": false,
+        "compactRawOutputSha256": "b902c11bd43b3d81c8c87d650ce2db13d559dfc660bf30ef97a12aef3f95fba9",
+        "rawModeOutputSha256": "8c11b230e52b5b413f986d1d9349b3aae9bb22bf45150fd00d565db2b63486e1",
+        "durationMs": {
+          "compact": 271,
+          "raw": 260
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 8777,
+          "utf8Bytes": 8809,
+          "estimatedTokens4Chars": 2195
+        },
+        "rawFullResponse": {
+          "characters": 3907,
+          "utf8Bytes": 3937,
+          "estimatedTokens4Chars": 977
+        },
+        "deltaBytes": 4872,
+        "deltaEstimatedTokens": 1218
+      }
+    },
+    {
+      "name": "large-logs",
+      "kind": "test",
+      "command": "node --test suite.test.cjs",
+      "status": "failed",
+      "outputTruncated": true,
+      "diagnosticChecks": [
+        {
+          "sentinel": "NOISE_0000",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": false
+        }
+      ],
+      "diagnosticsAfterCaptureLimit": [
+        {
+          "sentinel": "large log sentinel",
+          "inCompactFullResponse": false,
+          "inRawFullResponse": false,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "LARGE_ACTUAL",
+          "inCompactFullResponse": false,
+          "inRawFullResponse": false,
+          "inCompactSummary": false
+        },
+        {
+          "sentinel": "LARGE_EXPECTED",
+          "inCompactFullResponse": false,
+          "inRawFullResponse": false,
+          "inCompactSummary": false
+        }
+      ],
+      "capturedRawOutput": {
+        "characters": 65535,
+        "utf8Bytes": 65535
+      },
+      "compactSummaryOutput": {
+        "characters": 1448,
+        "utf8Bytes": 1450,
+        "estimatedTokens4Chars": 362
+      },
+      "extractedFailureCount": 0,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 68507,
+          "utf8Bytes": 68509,
+          "estimatedTokens4Chars": 17127
+        },
+        "rawFullResponse": {
+          "characters": 67021,
+          "utf8Bytes": 67021,
+          "estimatedTokens4Chars": 16756
+        },
+        "deltaBytes": 1488,
+        "deltaEstimatedTokens": 371,
+        "sameCapturedCommandOutput": true,
+        "compactRawOutputSha256": "2b1fe3a8c86a7fe505ee7b04accdd95a17d48ab96c40104c3f15689fc4a2ded1",
+        "rawModeOutputSha256": "2b1fe3a8c86a7fe505ee7b04accdd95a17d48ab96c40104c3f15689fc4a2ded1",
+        "durationMs": {
+          "compact": 265,
+          "raw": 256
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 68507,
+          "utf8Bytes": 68509,
+          "estimatedTokens4Chars": 17127
+        },
+        "rawFullResponse": {
+          "characters": 67021,
+          "utf8Bytes": 67021,
+          "estimatedTokens4Chars": 16756
+        },
+        "deltaBytes": 1488,
+        "deltaEstimatedTokens": 371
+      }
+    },
+    {
+      "name": "typescript-errors",
+      "kind": "build",
+      "command": "node /Users/hmannai/Downloads/repotwin/node_modules/typescript/bin/tsc --noEmit --pretty false",
+      "status": "failed",
+      "outputTruncated": false,
+      "diagnosticChecks": [
+        {
+          "sentinel": "broken.ts",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        },
+        {
+          "sentinel": "TS2322",
+          "inCompactFullResponse": true,
+          "inRawFullResponse": true,
+          "inCompactSummary": true
+        }
+      ],
+      "diagnosticsAfterCaptureLimit": [],
+      "capturedRawOutput": {
+        "characters": 296,
+        "utf8Bytes": 296
+      },
+      "compactSummaryOutput": {
+        "characters": 430,
+        "utf8Bytes": 432,
+        "estimatedTokens4Chars": 108
+      },
+      "extractedFailureCount": 1,
+      "observed": {
+        "compactFullResponse": {
+          "characters": 2051,
+          "utf8Bytes": 2053,
+          "estimatedTokens4Chars": 513
+        },
+        "rawFullResponse": {
+          "characters": 1080,
+          "utf8Bytes": 1080,
+          "estimatedTokens4Chars": 270
+        },
+        "deltaBytes": 973,
+        "deltaEstimatedTokens": 243,
+        "sameCapturedCommandOutput": true,
+        "compactRawOutputSha256": "48581040a48cb832b1bb56180b947e5024fed3a29217fd3730716f280ecb1e69",
+        "rawModeOutputSha256": "48581040a48cb832b1bb56180b947e5024fed3a29217fd3730716f280ecb1e69",
+        "durationMs": {
+          "compact": 367,
+          "raw": 373
+        }
+      },
+      "matchedSameRun": {
+        "compactFullResponse": {
+          "characters": 2051,
+          "utf8Bytes": 2053,
+          "estimatedTokens4Chars": 513
+        },
+        "rawFullResponse": {
+          "characters": 1080,
+          "utf8Bytes": 1080,
+          "estimatedTokens4Chars": 270
+        },
+        "deltaBytes": 973,
+        "deltaEstimatedTokens": 243
+      }
+    }
+  ]
+}

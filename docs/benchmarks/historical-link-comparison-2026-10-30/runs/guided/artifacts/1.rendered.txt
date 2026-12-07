@@ -1,0 +1,44 @@
+{
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: artisan incoming messages queue email notification to client contact_email (2 ms)\nLocation: __tests__/services/serviceRequestNotifications.test.js\n[Failure 2] Test: artisan incoming messages queue email notification to client contact_email\nLocation: __tests__/services/serviceRequestNotifications.test.js:157\nError: Assertion failed (value mismatch)\nDiff:\n    Expected: \"https://services.nicehub.app/demande/secret-token-42\"\n    Received: \"https://services.nicehub.app/intervention/42\"\n\nStack:\n  at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:157:38)",
+  "context": {
+    "note": "Experimental candidates, not a verified root cause; inspect more if needed.",
+    "failureTests": [
+      "__tests__/services/serviceRequestNotifications.test.js"
+    ],
+    "symbols": [
+      "notifyNewServiceRequest",
+      "notifyServiceRequestActivity"
+    ],
+    "snippets": [
+      {
+        "file": "__tests__/services/serviceRequestNotifications.test.js",
+        "reason": "failing test + test stack location",
+        "line": 157,
+        "fromLine": 152,
+        "excerpt": "152:   const [, emailPayload] = enqueueEmail.mock.calls[0];\n153:   expect(emailPayload.to).toBe('client@example.test');\n154:   expect(emailPayload.template).toBe('client-activity-notification');\n155:   expect(emailPayload.data.artisanName).toBe('Plomberie Azur SAS');\n156:   expect(emailPayload.data.previewText).toBe('J arrive à 14h');\n157:   expect(emailPayload.data.trackUrl).toBe('https://services.nicehub.app/demande/secret-token-42');\n158: });\n159: \n160: ",
+        "truncated": false
+      },
+      {
+        "file": "src/services/serviceRequestNotifications.js",
+        "reason": "direct import from failing test + source location in diagnostic + asserted property",
+        "line": 260,
+        "fromLine": 255,
+        "excerpt": "255:           artisanName = [artisanRes.rows[0].first_name, artisanRes.rows[0].last_name].filter(Boolean).join(' ');\n256:         }\n257:       }\n258: \n259:       const clientFirstName = (row.contact_name || '').trim().split(/\\s+/)[0] || 'Bonjour';\n260:       const frontendUrl = (process.env.FRONTEND_URL || 'https://services.nicehub.app').replace(/\\/$/, '');\n261:       const trackUrl = customTrackUrl || `${frontendUrl}/intervention/${requestId}`;\n262: \n263:       let activityType = 'message';\n264:       if (type === 'SERVICE_REQUEST_VISIT_PROPOSED') activityType = 'visit_proposed';\n265:       if (type === 'SERVICE_REQUEST_WORKS_PROPOSED') activityType = 'works_proposed';\n266: \n267:       await enqueueEmailDelivery(dbClient, {\n268:         to: row.contact_email,\n269:         template: 'client-activity-notification',\n270:         eventKey: `sr-client-activity:${eventKey}:${row.contact_email}`,\n271:         data: {\n272:           clientFirstName,",
+        "truncated": false
+      },
+      {
+        "file": "src/routes/serviceRequests.js",
+        "reason": "caller/reference of test symbol",
+        "line": 438,
+        "fromLine": 433,
+        "excerpt": "433:     }\n434:   }\n435: \n436:   // Si le statut est open (immédiat ou après création), notifier artisans du métier & admins\n437:   if (createdStatus === 'open') {\n438:     notifyNewServiceRequest(db, {\n439:       id: createdId,\n440:       trade: data.trade,\n441:       specialty: data.specialty,\n442:       need: data.need,\n443:       address: data.address,\n444:       contact_name: data.contact_name,\n445:       creator_user_id: creatorUserId,\n446:       contact_email: data.contact_email,\n447:       timing: data.timing,\n448:     }).catch(err => {\n449:       console.warn('[serviceRequests:create] Notification dispatch error:', err.message);\n450:     });",
+        "truncated": false
+      }
+    ],
+    "scannedSourceFiles": 145,
+    "scannedBytes": 1999405,
+    "elapsedMs": 41.33
+  },
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/historical-link-comparison-2026-10-30/runner.mjs get-log 1 0 100"
+}

@@ -1,0 +1,14 @@
+✔ admin cannot read foreign document (0.780583ms)
+✔ admin list is tenant scoped (0.387875ms)
+✔ admin reads local private document (0.069917ms)
+✔ owner access (0.383458ms)
+✔ shared access (0.064292ms)
+✔ private nonowner denied (0.092208ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48.050625

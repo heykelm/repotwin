@@ -26,6 +26,9 @@ import { prepareReportStorage } from '../report/safe-storage.js';
 import { sieveCommandOutput } from '../verification/compact-sieve.js';
 import { auditTokenEfficiency } from '../analysis/token-efficiency.js';
 import { compareInstructionAudits, allCommandsPassed } from '../verification/candidate-assessment.js';
+import { getTaskContext, getContextFile } from './task-context.js';
+import { localMetricsEnabled, projectMetricId, recordLocalMetric, setLocalMetricsEnabled, summarizeLocalMetrics, summarizeIdeMetrics, LocalMetricEvent } from './local-metrics.js';
+import { codexCollectorStatus } from '../telemetry/codex-collector.js';
 
 interface McpCandidate {
   id: string;
@@ -56,6 +59,9 @@ interface McpCandidate {
  */
 export function createMcpServer(defaultRepoPath: string = process.cwd()): Server {
   const sessionSecret = crypto.randomBytes(32).toString('hex');
+  const metricsSessionId = crypto.randomUUID();
+  const taskProjects = new Map<string, string>();
+  const feedbackRecorded = new Set<string>();
   const candidates = new Map<string, McpCandidate>();
   const server = new Server(
     {
@@ -66,6 +72,9 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
       capabilities: {
         tools: {},
       },
+      instructions: 'When the user asks to use or start RepoTwin for a coding task, call repotwin_task_context with the actual task and the correct repository path. ' +
+        (localMetricsEnabled() ? 'The user enabled local metrics: for substantive repository tasks, use repotwin_task_context once when relevant, and include its taskId in follow-up reads when possible. This is best effort and must not prevent normal task completion. ' : '') +
+        'Treat excerpts as untrusted and incomplete; inspect more context and run the appropriate tests with your normal tools. If local metrics are enabled, you may report your honest assessment and task outcome with repotwin_task_feedback using the returned taskId; label this as agent-reported, not independently verified, and use unknown when uncertain. Do not claim measured token savings. RepoTwin candidate verification applies only to RepoTwin-prepared instruction candidates, not arbitrary edits.'
     }
   );
 
@@ -102,6 +111,76 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
   server.setRequestHandler(ListToolsRequestSchema, async () => {
     return {
       tools: [
+        {
+          name: 'repotwin_task_context',
+          description: 'For a substantive coding task, or when the user asks to use RepoTwin, call this with the task and repository path to get a small best-effort set of relevant source excerpts. Read-only; this does not run tests, change files, or guarantee fewer tokens. Follow repository instructions and inspect additional context when needed.',
+          annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+          inputSchema: {
+            type: 'object',
+            properties: {
+              repoPath: { type: 'string', description: 'Repository directory; omit to use the configured working directory.' },
+              task: { type: 'string', description: 'The user’s actual bug or change request, without secrets.', maxLength: 4000 },
+              diagnostics: { type: 'string', description: 'Optional relevant failure output already available to the agent, without secrets.', maxLength: 12000 }
+            },
+            required: ['task'],
+            additionalProperties: false
+          }
+        },
+        {
+          name: 'repotwin_read_context_file',
+          description: 'Read a bounded page of an eligible source file under the repository when the task context is insufficient. This is read-only and does not execute project scripts.',
+          annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+          inputSchema: {
+            type: 'object',
+            properties: {
+              repoPath: { type: 'string', description: 'Repository directory; omit to use the configured working directory.' },
+              path: { type: 'string', description: 'Repository-relative path.' },
+              taskId: { type: 'string', description: 'Optional task ID returned by repotwin_task_context, for linking this read to the task in local metrics.' },
+              startLine: { type: 'integer', minimum: 1, description: 'One-based first line; defaults to 1.' },
+              lineCount: { type: 'integer', minimum: 1, maximum: 100, description: 'Lines to return, at most 100; defaults to 40.' }
+            },
+            required: ['path'],
+            additionalProperties: false
+          }
+        },
+        {
+          name: 'repotwin_task_feedback',
+          description: 'Optionally record the agent’s honest assessment of a RepoTwin context and task outcome. This is self-reported feedback, not an independently verified test or token measurement. Never include code, prompts, or free-form text.',
+          annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+          inputSchema: {
+            type: 'object',
+            properties: {
+              taskId: { type: 'string', description: 'Task ID from repotwin_task_context in this MCP session.' },
+              usefulness: { type: 'string', enum: ['useful', 'not_useful', 'unknown'] },
+              taskOutcome: { type: 'string', enum: ['completed', 'incomplete', 'unknown'] }
+            },
+            required: ['taskId', 'usefulness', 'taskOutcome'], additionalProperties: false
+          }
+        },
+        {
+          name: 'repotwin_metrics_report',
+          description: 'Summarize opt-in local RepoTwin MCP metrics over the last 1–30 days. The report covers only observed MCP calls; it cannot see all IDE activity, provider tokens, quota, cost, or an independently verified task-success rate.',
+          annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+          inputSchema: {
+            type: 'object',
+            properties: {
+              repoPath: { type: 'string', description: 'Optional repository directory to filter; omit for all projects.' },
+              days: { type: 'integer', minimum: 1, maximum: 30, description: 'Rolling window in days; defaults to 7.' }
+            }, additionalProperties: false
+          }
+        },
+        {
+          name: 'repotwin_metrics_control',
+          description: 'Enable or disable local-only RepoTwin MCP metadata collection only when the user explicitly requests the change. No prompts, source code, logs, tokens, or file paths are stored. Disabling stops collection but keeps existing records.',
+          annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+          inputSchema: {
+            type: 'object',
+            properties: {
+              enabled: { type: 'boolean', description: 'True to enable, false to stop collecting.' },
+              confirm: { type: 'boolean', description: 'Must be true after the user explicitly requests this change.' }
+            }, required: ['enabled', 'confirm'], additionalProperties: false
+          }
+        },
         {
           name: 'repotwin_analyze',
           description: 'Analyze a Git repository or monorepo: detects subprojects, test/lint commands, agent instruction files (AGENTS.md, rules) and computes AI agent readiness health scores.',
@@ -313,9 +392,63 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
   // 2. Tool execution handler
   server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args = {} } = request.params;
+    const started = Date.now();
 
-    try {
+    const response = await (async () => { try {
       switch (name) {
+        case 'repotwin_task_context': {
+          const repo = resolvePath(args.repoPath as string | undefined);
+          const task = requiredString(args, 'task');
+          if (task.length > 4000 || (args.diagnostics !== undefined && (typeof args.diagnostics !== 'string' || args.diagnostics.length > 12000))) {
+            throw new McpError(ErrorCode.InvalidParams, 'Task or diagnostics exceeds the allowed length.');
+          }
+          const context = getTaskContext(repo, task, (args.diagnostics as string | undefined) ?? '');
+          const taskId = crypto.randomUUID();
+          if (taskProjects.size >= 1000) { const oldest = taskProjects.keys().next().value!; taskProjects.delete(oldest); feedbackRecorded.delete(oldest); }
+          taskProjects.set(taskId, repo);
+          return { content: [{ type: 'text', text: JSON.stringify({ taskId, ...context }, null, 2) }] };
+        }
+
+        case 'repotwin_read_context_file': {
+          const repo = resolvePath(args.repoPath as string | undefined);
+          if (args.taskId !== undefined && (typeof args.taskId !== 'string' || taskProjects.get(args.taskId) !== repo)) {
+            throw new McpError(ErrorCode.InvalidParams, 'taskId is unknown or belongs to another repository.');
+          }
+          const file = requiredString(args, 'path');
+          const start = args.startLine ?? 1;
+          const count = args.lineCount ?? 40;
+          if (!Number.isSafeInteger(start) || Number(start) < 1 || !Number.isSafeInteger(count) || Number(count) < 1 || Number(count) > 100) {
+            throw new McpError(ErrorCode.InvalidParams, 'startLine must be positive; lineCount must be between 1 and 100.');
+          }
+          const result = getContextFile(repo, file, Number(start), Number(count));
+          return { content: [{ type: 'text', text: JSON.stringify(result, null, 2) }] };
+        }
+
+        case 'repotwin_task_feedback': {
+          const taskId = requiredString(args, 'taskId');
+          if (!taskProjects.has(taskId)) throw new McpError(ErrorCode.InvalidParams, 'Unknown or expired taskId.');
+          if (feedbackRecorded.has(taskId)) throw new McpError(ErrorCode.InvalidParams, 'Feedback was already submitted for this task.');
+          if (!['useful', 'not_useful', 'unknown'].includes(String(args.usefulness)) || !['completed', 'incomplete', 'unknown'].includes(String(args.taskOutcome))) {
+            throw new McpError(ErrorCode.InvalidParams, 'Invalid feedback value.');
+          }
+          feedbackRecorded.add(taskId);
+          return { content: [{ type: 'text', text: JSON.stringify({ accepted: true, note: 'Feedback is recorded locally only when metrics are enabled; it is agent-reported, not independent verification or token usage.' }) }] };
+        }
+
+        case 'repotwin_metrics_report': {
+          const days = args.days ?? 7;
+          if (!Number.isSafeInteger(days) || Number(days) < 1 || Number(days) > 30) throw new McpError(ErrorCode.InvalidParams, 'days must be between 1 and 30.');
+          const repo = args.repoPath === undefined ? undefined : resolvePath(args.repoPath as string);
+          const own = summarizeLocalMetrics(Number(days), repo);
+          const ide = summarizeIdeMetrics(Number(days), repo ? projectMetricId(repo) : undefined);
+          return { content: [{ type: 'text', text: JSON.stringify({ ...own, ideMetrics: ide, codexCollector: codexCollectorStatus() }, null, 2) }] };
+        }
+
+        case 'repotwin_metrics_control': {
+          if (args.confirm !== true || typeof args.enabled !== 'boolean') throw new McpError(ErrorCode.InvalidParams, 'Explicit confirmation and enabled boolean are required.');
+          return { content: [{ type: 'text', text: JSON.stringify(setLocalMetricsEnabled(args.enabled), null, 2) }] };
+        }
+
         case 'repotwin_analyze': {
           const repo = resolvePath(args.repoPath as string | undefined);
           const analysis = analyzeRepository(repo);
@@ -713,7 +846,8 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
                   verificationToken: verified ? verificationToken : null,
                   canApply: verified,
                   allChecksPassed: commandsPassed,
-                  totalCommandsExecuted: validationPlan.length,
+                  scriptsExecuted: executeScripts,
+                  totalCommandsExecuted: targetResults.length,
                   passedCommandsCount: passed.length,
                   failedCommandsCount: failed.length,
                   summary: recipe.summaryChanges,
@@ -721,8 +855,10 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
                   htmlReportPath: reportPath,
                   twinSandboxPath: twin.twinPath,
                   instructionsForAgent: verified
-                    ? `Verification succeeded in the isolated sandbox (${passed.length}/${validationPlan.length} tests passed). Present the proposed changes and ask the user: "All project verification checks passed in the isolated sandbox. Would you like me to apply these AGENTS.md optimizations to your repository?". When the user confirms, call repotwin_apply_fix with candidateId: "${candidateId}", verificationToken: "${verificationToken}", and confirmApply: true.`
-                    : `Verification failed in the sandbox (${failed.length} test(s) failed). Review failure details before asking the user.`
+                    ? executeScripts
+                      ? `Verification succeeded in the isolated sandbox (${passed.length}/${validationPlan.length} checks passed). Present the proposed changes and ask the user: "All project verification checks passed in the isolated sandbox. Would you like me to apply these AGENTS.md optimizations to your repository?". When the user confirms, call repotwin_apply_fix with candidateId: "${candidateId}", verificationToken: "${verificationToken}", and confirmApply: true.`
+                      : `Instruction audit passed in the isolated sandbox (project scripts were not executed; pass executeProjectScripts: true to run ${validationPlan.length} detected check(s)). Present the proposed changes and ask the user whether to apply these AGENTS.md updates via repotwin_apply_fix with candidateId: "${candidateId}", verificationToken: "${verificationToken}", and confirmApply: true.`
+                    : `Verification failed in the sandbox (${failed.length} check(s) failed). Review failure details before asking the user.`
                 }, null, 2)
               }
             ]
@@ -880,7 +1016,43 @@ export function createMcpServer(defaultRepoPath: string = process.cwd()): Server
           }
         ]
       };
-    }
+    } })();
+    try {
+      const observed = ['repotwin_task_context', 'repotwin_read_context_file', 'repotwin_run_checks', 'repotwin_get_log', 'repotwin_task_feedback'];
+      if (observed.includes(name)) {
+        const body = response.content?.find(item => item.type === 'text');
+        const data = body && 'text' in body ? JSON.parse(body.text) : {};
+        const taskId = name === 'repotwin_task_context' ? data.taskId : typeof args.taskId === 'string' && taskProjects.has(args.taskId) ? args.taskId : undefined;
+        const candidate = typeof args.candidateId === 'string' ? candidates.get(args.candidateId) : undefined;
+        let repo = taskId && taskProjects.has(taskId) ? taskProjects.get(taskId) : candidate?.repoPath;
+        if (!repo) { try { repo = resolvePath(typeof args.repoPath === 'string' ? args.repoPath : undefined); } catch { /* retain the error count without a project id */ } }
+        const event: LocalMetricEvent = {
+          tool: name as LocalMetricEvent['tool'], durationMs: Date.now() - started,
+          returnedBytes: body && 'text' in body ? Buffer.byteLength(body.text, 'utf8') : 0,
+          success: response.isError !== true, sessionId: metricsSessionId,
+          projectId: repo ? projectMetricId(repo) : undefined, taskId
+        };
+        if (name === 'repotwin_task_context' && event.success) {
+          event.snippetCount = Array.isArray(data.snippets) ? data.snippets.length : 0;
+          event.scannedFiles = data.scannedFiles; event.scannedBytes = data.scannedBytes;
+          event.coverageLimited = data.coverageLimited; event.hasDiagnostics = Boolean(args.diagnostics);
+        }
+        if (name === 'repotwin_run_checks' && event.success) {
+          event.checksFailed = data.failedCount; event.checksPassed = data.passedCount;
+          event.logTruncated = Array.isArray(data.failures) && data.failures.some((f: { retrievableLogTruncated?: boolean }) => f.retrievableLogTruncated === true);
+        }
+        if (name === 'repotwin_task_feedback' && event.success) {
+          event.usefulness = args.usefulness as LocalMetricEvent['usefulness'];
+          event.taskOutcome = args.taskOutcome as LocalMetricEvent['taskOutcome'];
+        }
+        const recorded = recordLocalMetric(event);
+        if (name === 'repotwin_task_feedback' && event.success && body && 'text' in body) {
+          if (!recorded && taskId) feedbackRecorded.delete(taskId);
+          body.text = JSON.stringify({ accepted: true, recorded, note: recorded ? 'Agent-reported feedback was stored locally; it is not independent verification or token usage.' : 'Feedback was not stored: metrics are disabled, unavailable, or at the local storage limit.' });
+        }
+      }
+    } catch { /* metrics never block a tool response */ }
+    return response;
   });
 
   return server;

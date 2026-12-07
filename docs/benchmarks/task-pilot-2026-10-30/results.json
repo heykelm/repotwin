@@ -1,0 +1,196 @@
+{
+  "scope": "one exploratory correction task, three arms; no generalized token or subscription claim",
+  "order": [
+    "normal",
+    "silent-failures",
+    "two-tier"
+  ],
+  "calls": [
+    {
+      "arm": "normal",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 18.356,
+      "usage": {
+        "input_tokens": 106873,
+        "cached_input_tokens": 86400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 722,
+        "reasoning_output_tokens": 11,
+        "uncached_input_tokens": 20473,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 6,
+      "commands": [
+        "/bin/zsh -lc 'node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check normal'",
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!.git'\"' -g 'AGENTS.md' -g 'README.md' -g '*.js' -g 'package.json'\"",
+        "/bin/zsh -lc \"ls -la; cat README.md; cat package.json; rg --files --hidden -g '\"'!.git'\"' -g '\"'!node_modules'\"'; which -a node; node --version\"",
+        "/bin/zsh -lc 'cat src/pricing.mjs; cat test/pricing.test.mjs; cat /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs'",
+        "/bin/zsh -lc 'PATH=/Users/hmannai/.nvm/versions/node/v25.0.0/bin:$PATH node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check normal'",
+        "/bin/zsh -lc 'PATH=/Users/hmannai/.nvm/versions/node/v25.0.0/bin:$PATH node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check normal'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "normal",
+          "run": 1,
+          "exitCode": 9,
+          "outputBytes": 54,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "normal",
+          "run": 2,
+          "exitCode": 1,
+          "outputBytes": 3633,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "normal",
+          "run": 3,
+          "exitCode": 0,
+          "outputBytes": 1295,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 0,
+      "diagnosticBytes": 4982,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "normal.trace.jsonl"
+    },
+    {
+      "arm": "silent-failures",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 38.692,
+      "usage": {
+        "input_tokens": 99306,
+        "cached_input_tokens": 87808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 758,
+        "reasoning_output_tokens": 11,
+        "uncached_input_tokens": 11498,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 7,
+      "commands": [
+        "/bin/zsh -lc 'node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check silent-failures'",
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!*lock*'\"'\"",
+        "/bin/zsh -lc 'cat README.md src/pricing.mjs package.json test/pricing.test.mjs'",
+        "/bin/zsh -lc 'which -a node; ls /usr/local/bin /opt/homebrew/bin /Users/hmannai/.nvm/versions/node /Users/hmannai/.local/share/mise/installs/node 2>/dev/null; cat /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs'",
+        "/bin/zsh -lc 'PATH=/Users/hmannai/.nvm/versions/node/v25.0.0/bin:$PATH node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check silent-failures'",
+        "/bin/zsh -lc \"rg --files --hidden -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!.git'\"'; git status --short\"",
+        "/bin/zsh -lc 'PATH=/Users/hmannai/.nvm/versions/node/v25.0.0/bin:$PATH node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check silent-failures'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "silent-failures",
+          "run": 1,
+          "exitCode": 9,
+          "outputBytes": 54,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "silent-failures",
+          "run": 2,
+          "exitCode": 1,
+          "outputBytes": 3657,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "silent-failures",
+          "run": 3,
+          "exitCode": 0,
+          "outputBytes": 1295,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 0,
+      "diagnosticBytes": 5006,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "silent-failures.trace.jsonl"
+    },
+    {
+      "arm": "two-tier",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 16.367,
+      "usage": {
+        "input_tokens": 66547,
+        "cached_input_tokens": 57216,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 627,
+        "reasoning_output_tokens": 10,
+        "uncached_input_tokens": 9331,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 5,
+      "commands": [
+        "/bin/zsh -lc 'node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check two-tier'",
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"' -g '\"'!*lock*'\"'\"",
+        "/bin/zsh -lc \"cat README.md src/pricing.mjs package.json test/pricing.test.mjs; rg --files --hidden -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!.git'\"'; which -a node; node --version\"",
+        "/bin/zsh -lc 'node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs get-log 1 0 10000'",
+        "/bin/zsh -lc 'PATH=/Users/hmannai/.nvm/versions/node/v25.0.0/bin:$PATH node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs check two-tier'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "two-tier",
+          "run": 1,
+          "exitCode": 9,
+          "outputBytes": 54,
+          "retainedTruncated": false
+        },
+        {
+          "action": "get-log",
+          "run": 1,
+          "offset": 0,
+          "limit": 200,
+          "returnedLines": 2,
+          "returnedBytes": 54
+        },
+        {
+          "action": "check",
+          "mode": "two-tier",
+          "run": 2,
+          "exitCode": 0,
+          "outputBytes": 1303,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 1,
+      "diagnosticBytes": 1357,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "two-tier.trace.jsonl"
+    }
+  ]
+}

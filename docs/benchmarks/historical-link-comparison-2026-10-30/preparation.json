@@ -1,0 +1,8 @@
+{
+  "source": "/Users/hmannai/Downloads/nicehub-services",
+  "fix": "d323ae980a981402c84ca8413f08e74a45c37570",
+  "before": "415d84b2ee2c9fb6b1c0312a379d2da97d20bad8",
+  "baseline": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-retrieval-holdout-_s2kcvxx",
+  "corrected": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-retrieval-holdout-_s2kcvxx-corrected",
+  "temporaryRoot": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T"
+}

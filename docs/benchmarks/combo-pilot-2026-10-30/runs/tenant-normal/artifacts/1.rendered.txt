@@ -1,0 +1,67 @@
+✖ admin cannot read foreign document (1.386208ms)
+✖ admin list is tenant scoped (0.627917ms)
+✔ admin reads local private document (0.118334ms)
+✔ owner access (0.372ms)
+✔ shared access (0.064083ms)
+✔ private nonowner denied (0.113625ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.731792
+
+✖ failing tests:
+
+test at test/documents.test.mjs:7:1
+✖ admin cannot read foreign document (1.386208ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + {
+  +   id: 'b',
+  +   ownerId: 'x',
+  +   tenantId: 'B',
+  +   visibility: 'shared'
+  + }
+  - null
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-normal/test/documents.test.mjs:7:54)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { id: 'b', tenantId: 'B', ownerId: 'x', visibility: 'shared' },
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/documents.test.mjs:8:1
+✖ admin list is tenant scoped (0.627917ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'a',
+  +   'b'
+    ]
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-normal/test/documents.test.mjs:8:47)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ 'a', 'b' ],
+    expected: [ 'a' ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

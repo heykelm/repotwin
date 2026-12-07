@@ -1,0 +1,69 @@
+{
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: does not send when the preference cannot be checked (4 ms)\nLocation: __tests__/services/emailNotificationPreference.test.js\n[Failure 2] Test: email notification preference › does not send when the preference cannot be checked\nLocation: __tests__/services/emailNotificationPreference.test.js:51\nError: 'Email preference unavailable',\nDiff:\n    - Expected  - 2\n    + Received  + 1\n\n      Object {\n    -   \"error\": \"Email preference unavailable\",\n    -   \"success\": false,\n    +   \"success\": true,\n      }\n\nStack:\n  at Object.<anonymous> (__tests__/services/emailNotificationPreference.test.js:51:48)",
+  "context": {
+    "note": "Lexical excerpts from the public issue, not an oracle. Follow imports/read more if needed.",
+    "ranked": [
+      {
+        "file": "src/routes/artisans.js",
+        "score": 27
+      },
+      {
+        "file": "__tests__/services/emailNotificationPreference.test.js",
+        "score": 23
+      },
+      {
+        "file": "src/routes/admin.js",
+        "score": 23
+      },
+      {
+        "file": "src/routes/interventions.js",
+        "score": 23
+      },
+      {
+        "file": "src/services/serviceRequestNotifications.js",
+        "score": 23
+      },
+      {
+        "file": "src/services/email/index.js",
+        "score": 20
+      },
+      {
+        "file": "src/routes/serviceRequests.js",
+        "score": 18
+      },
+      {
+        "file": "__tests__/integration/serviceRequests.accessMatrix.test.js",
+        "score": 17
+      }
+    ],
+    "snippets": [
+      {
+        "file": "src/routes/artisans.js",
+        "excerpt": "22: import { getOnboardingStatus } from '../services/artisans.service.js';\n23: import { auditAdminAction } from '../utils/auditLogger.js';\n24: import { isPartnerActor, legacyActorType } from '../utils/actorType.js';\n25: import { partnersShowcasePathSlug, slugify } from '../utils/partnersShowcaseSlug.js';\n26: import { enqueueLegacyEmailDelivery } from '../services/notificationOutbox.js';\n27: \n28: const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);\n29: const CURRENT_TERMS_VERSION = '2026-10-05';\n30: \n31: let specialtiesColumnsSupported = null;\n32: async function hasSpecialtiesSupport(client) {\n33:   if (specialtiesColumnsSupported !== null) return specialtiesColumnsSupported;\n34:   try {\n35:     const res = await client.query(`\n36:       SELECT column_name \n37:       FROM information_schema.columns \n1456:       // Ensure we can persist emails_muted in auth.users metadata.\n1457:       if (emails_muted !== undefined && !process.env.SUPABASE_SERVICE_KEY) {\n1458:         return reply.code(503).send({\n1459:           error: 'emails_muted update requires SUPABASE_SERVICE_KEY',\n1460:           details: { emails_muted: 'SUPABASE_SERVICE_KEY is missing on backend' }\n1461:         });\n1462:       }\n1463: \n1464:       /** @type {Date | null | undefined} undefined = field absent from request */\n1465:       let cguAcceptedAtToSet;\n1466:       if (cgu_accepted_at !== undefined) {\n1467:         const isAdminUser = userRole === 'admin';\n1468:         const partnerSelf =\n1469:           isAdminUser ||\n1470:           isPartnerActor(previousArtisan.actor_type) ||\n1471:           requestedActorType === 'partner';",
+        "truncated": false
+      },
+      {
+        "file": "__tests__/services/emailNotificationPreference.test.js",
+        "excerpt": "34:   template: 'service-request-radar-review',\n35:   data: { reference: '#1003', url: 'https://services.nicehub.app/intervention/3' },\n36: };\n37: \n38: describe('email notification preference', () => {\n39:   test('does not send a Radar reminder when emails are muted', async () => {\n40:     query.mockResolvedValue({ rows: [{ email: reminder.to, emails_muted: true }] });\n41: \n42:     await expect(sendEmail(reminder)).resolves.toMatchObject({\n43:       success: true, skipped: true, reason: 'emails_muted',\n44:     });\n45:     expect(send).not.toHaveBeenCalled();\n46:   });\n47: \n48:   test('does not send when the preference cannot be checked', async () => {\n49:     query.mockRejectedValue(new Error('database temporarily unavailable'));\n50: ",
+        "truncated": false
+      },
+      {
+        "file": "src/routes/admin.js",
+        "excerpt": "10: import { calculateCommission } from '../utils/commission.js';\n11: import { recordInterventionStatusChange } from '../utils/interventionStatusHistory.js';\n12: import { formatPushNotification, sendPushNotification, getPushConfigStatus } from '../services/push.js';\n13: import { queueNotification, sendNotification } from '../services/notifications.js';\n14: import { enqueueLegacyEmailDelivery } from '../services/notificationOutbox.js';\n15: import { flushEgressNow, getEgressSnapshot, getPersistedEgress } from '../utils/egressMetrics.js';\n16: import { storage } from '../services/storage.js';\n17: import { \n18:   DOCUMENT_CATEGORIES, \n19:   validateFile, \n20:   isValidDocumentType, \n21:   requiresExpiryDate \n22: } from '../utils/file-validation.js';\n23: import { auditAdminAction } from '../utils/auditLogger.js';\n24: import { processReferralOnInterventionCompletion } from '../services/wallet.js';\n25: import Stripe from 'stripe';\n5844:                     data: {\n5845:                       artisanName: artisanInfo.name,\n5846:                     },\n5847:                   });\n5848:                   console.log(`[POST /admin/documents/:id/verify] ✅ Email sent to artisan ${artisanUserId} - account verified`);\n5849:                 }\n5850:               } catch (emailError) {\n5851:                 console.warn('[POST /admin/documents/:id/verify] Email failed (non-critical):', emailError.message);\n5852:               }\n5853:             })();\n5854:           }\n5855:         }\n5856:       } else if (verification_status === 'REJECTED' && isRequiredDoc) {\n5857:         await client.query(\n5858:           `UPDATE artisans\n5859:            SET verification_status = 'PENDING',",
+        "truncated": false
+      },
+      {
+        "file": "src/routes/interventions.js",
+        "excerpt": "28:   ensureInterventionTrackViewToken, \n29:   recordTrackEvent \n30: } from '../utils/interventionTracking.js';\n31: \n32: import { getUserEmailAndName, getArtisanName } from '../services/email/helpers.js';\n33: import Stripe from 'stripe';\n34: import { interventionsService } from '../services/interventions.service.js';\n35: import { interventionsRepository } from '../repositories/interventions.repository.js';\n36: import { isPartnerActor } from '../utils/actorType.js';\n37: import { createHash } from 'crypto';\n38: import {\n39:   buildTrackEtag,\n40:   buildTrackSyncPayload,\n41:   fetchTrackFingerprint,\n42:   matchIfNoneMatch,\n43:   setTrackEtagHeaders,\n45: import { PUBLIC_TRACK_TERMINAL_STATUSES, isValidInterventionStatusFilter } from '../utils/interventionStatusPolicy.js';\n46: import { evaluatePublicTrackAccess } from '../utils/publicTrackAuthorization.js';\n47: import { buildPublicTrackDto } from '../utils/publicInterventionDto.js';\n48: import { persistCriticalNotification } from '../services/notificationPersistence.js';\n49: import { enqueueEmailDelivery, enqueueLegacyEmailDelivery } from '../services/notificationOutbox.js';\n50: \n51: const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);\n52: const sendEmail = (options) => enqueueLegacyEmailDelivery(db, options);\n53: const runImmediately = (callback) => callback();\n54: \n55: function anonymousClientSurveyUserId(interventionId, token) {\n56:   const hash = createHash('sha256').update(`client-survey:${interventionId}:${token}`).digest('hex');\n57:   return `${hash.slice(0, 8)}-${hash.slice(8, 12)}-${hash.slice(12, 16)}-${hash.slice(16, 20)}-${hash.slice(20, 32)}`;\n58: }\n59: \n60: async function dispatchPublicTrackAcceptNotifications({",
+        "truncated": false
+      },
+      {
+        "file": "src/services/serviceRequestNotifications.js",
+        "excerpt": "258:       isEmailsMuted = Boolean(uRes.rows[0]?.emails_muted);\n259:     } catch (_) {}\n260:   }\n261: \n262:   // In-app registered users (artisans & registered clients) already receive push notifications & realtime in-app messages.\n263:   // Chat messages ('SERVICE_REQUEST_MESSAGE') must NOT trigger emails to registered users (only public guest requesters without an account).\n264:   const shouldSendActivityEmail = isTargetingClient && isClientActivity && !isEmailsMuted && (\n265:     type !== 'SERVICE_REQUEST_MESSAGE' || !row.creator_user_id\n266:   );\n267: \n268:   const requesterEmail = row.creator_user_id\n269:     ? row.owner_email\n270:     : (row.requester_email || (row.beneficiary_kind === 'self' ? row.contact_email : null));\n271:   if (shouldSendActivityEmail && requesterEmail && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(requesterEmail)) {\n272:     try {\n273:       let artisanName = 'Votre artisan';\n274:       if (senderRole === 'admin') {",
+        "truncated": false
+      }
+    ]
+  },
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/historical-email-2026-10-30/runner.mjs get-log 1 0 100"
+}

@@ -1,0 +1,32 @@
+diff --git a/backend/src/services/email/index.js b/backend/src/services/email/index.js
+index 991b28b9..a95156f8 100644
+--- a/backend/src/services/email/index.js
++++ b/backend/src/services/email/index.js
+@@ -18,7 +18,7 @@ import { Resend } from 'resend';
+ import { db } from '../../config/database.js';
+ import { formatInterventionRef, formatInterventionRefLine } from '../../utils/interventionDisplay.js';
+ 
+-// Templates considered "non-critical" and can be muted by artisans during testing.
++// Notification emails that respect the recipient's email preference.
+ // Critical templates (disputes, wallet negative, security/account status, withdrawals, Stripe payments) must still be delivered.
+ const MUTABLE_TEMPLATES = new Set([
+   'client-request-confirmed',
+@@ -79,7 +79,7 @@ export async function sendEmail({ to, template, data = {}, subject = null, from
+ 
+     const recipients = Array.isArray(to) ? to : [to];
+ 
+-    // ✅ Artisan preference: allow muting ONLY non-critical templates.
++    // Artisan preference: allow muting only non-critical templates.
+     // Default: not muted (missing key).
+     // If template is non-critical AND all recipients are muted, skip sending (non-blocking).
+     let filteredRecipients = recipients;
+@@ -113,8 +113,8 @@ export async function sendEmail({ to, template, data = {}, subject = null, from
+           }
+         }
+       } catch (muteErr) {
+-        // Non-blocking: if lookup fails, still send.
+         console.warn('[Email Service] Could not check emails_muted preference:', muteErr.message);
++        return { success: false, error: 'Email preference unavailable' };
+       }
+     }
+ 

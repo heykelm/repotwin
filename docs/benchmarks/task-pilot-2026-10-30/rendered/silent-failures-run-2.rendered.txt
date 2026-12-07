@@ -1,0 +1,68 @@
+✖ coupon crosses free-delivery threshold (0.602542ms)
+✖ mixed cart coupon crosses threshold (0.126667ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 25
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.602666
+
+✖ failing tests:
+
+test at test/pricing.test.mjs:29:1
+✖ coupon crosses free-delivery threshold (0.602542ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      merchandiseCents: 7200,
+  +   shippingCents: 0,
+  +   totalCents: 7200
+  -   shippingCents: 750,
+  -   totalCents: 7950
+    }
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/silent-failures/test/pricing.test.mjs:29:61)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { merchandiseCents: 7200, shippingCents: 0, totalCents: 7200 },
+    expected: { merchandiseCents: 7200, shippingCents: 750, totalCents: 7950 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/pricing.test.mjs:30:1
+✖ mixed cart coupon crosses threshold (0.126667ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      merchandiseCents: 10220,
+  +   shippingCents: 0,
+  +   totalCents: 10220
+  -   shippingCents: 750,
+  -   totalCents: 10970
+    }
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/silent-failures/test/pricing.test.mjs:30:58)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { merchandiseCents: 10220, shippingCents: 0, totalCents: 10220 },
+    expected: { merchandiseCents: 10220, shippingCents: 750, totalCents: 10970 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

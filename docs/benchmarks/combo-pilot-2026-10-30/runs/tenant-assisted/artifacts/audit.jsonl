@@ -1,0 +1,2 @@
+{"action":"check","mode":"assisted","run":1,"selected":["test/documents.test.mjs","test/policy.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":1,"rawBytes":2239,"returnedBytes":1379}
+{"action":"check","mode":"assisted","run":2,"selected":["test/documents.test.mjs","test/policy.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":0,"rawBytes":365,"returnedBytes":294}

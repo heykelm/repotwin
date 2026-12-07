@@ -1,0 +1,20 @@
+[
+  {
+    "arm": "normal",
+    "rawCheckOutputBytes": 4982,
+    "reconstructedRenderedCheckBytes": 4982,
+    "note": "Reconstructed from saved raw logs and unchanged v1 adapter; tool JSONL outputs were not retained."
+  },
+  {
+    "arm": "silent-failures",
+    "rawCheckOutputBytes": 5006,
+    "reconstructedRenderedCheckBytes": 2751,
+    "note": "Reconstructed from saved raw logs and unchanged v1 adapter; tool JSONL outputs were not retained."
+  },
+  {
+    "arm": "two-tier",
+    "rawCheckOutputBytes": 1357,
+    "reconstructedRenderedCheckBytes": 684,
+    "note": "Reconstructed from saved raw logs and unchanged v1 adapter; tool JSONL outputs were not retained."
+  }
+]

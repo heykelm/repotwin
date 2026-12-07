@@ -1,0 +1,9 @@
+# Second replay historique — protocole fixé avant appels
+
+Source : NiceHub Services, correctif 297856841ed821ebdf6d0f85eba0f81bca1d1a9e, parent 7c4e8e069710643c5725c5a4c1bc2b97934f3fcd. Périmètre limité au service backend d'envoi d'emails ; la route artisan, Flutter et frontend du correctif d'origine ne sont pas évalués.
+
+Deux copies isolées sans historique de solution ni fichiers d'environnement ou clés, 150 fichiers et 2 065 372 octets de code de production historique. Dépendances locales existantes et Node24.22.1. Tests du correctif portés sur la baseline. Tests offline utilisant des doubles pour base et fournisseur : 11/12 passent avant et 12/12 après le correctif historique. L'oracle externe exécute trois tests additionnels Jest avec doubles : blocage de plusieurs destinataires si la préférence est indisponible, filtre de destinataires mixtes, et envoi des messages de compte critiques. Baseline échoue, référence passe. Aucun email réel ni accès réseau n'est nécessaire aux tests.
+
+Même protocole que le premier replay : commande identique hormis mode, normal brut vs contexte lexical automatiquement injecté au premier check et résumé des sorties ; logs à la demande. Le sélecteur n'a accès qu'à TASK.md et aux fichiers publics. Il n'a pas reçu le patch ni les fichiers cibles. Le service ciblé est sixième dans le ranking, donc pas dans les cinq extraits. Ce ranking est figé sans optimisation après observation.
+
+Deux sessions Sol low maximum, **ordre inversé assisté puis normal**, sans retry ; cache non contrôlé. Enregistrer toutes les traces et tokens. Le résultat est exploratoire, n'isole pas la contribution de chaque facteur et ne démontre pas de gain de forfait. Comme dans le premier replay, le test n'est pas une validation complète de l'application ; seuls les trois fichiers de test et l'oracle sont exigés. La préparation du banc hors modèle n'est pas incluse dans les compteurs de session.

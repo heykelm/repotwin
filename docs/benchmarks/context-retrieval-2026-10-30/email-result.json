@@ -1,0 +1,54 @@
+{
+  "note": "Experimental candidates, not a verified root cause; inspect more if needed.",
+  "failureTests": [
+    "__tests__/services/emailNotificationPreference.test.js"
+  ],
+  "symbols": [
+    "sendEmail"
+  ],
+  "snippets": [
+    {
+      "file": "__tests__/services/emailNotificationPreference.test.js",
+      "reason": "failing test + test stack location",
+      "line": 51,
+      "fromLine": 46,
+      "excerpt": "46:   });\n47: \n48:   test('does not send when the preference cannot be checked', async () => {\n49:     query.mockRejectedValue(new Error('database temporarily unavailable'));\n50: \n51:     await expect(sendEmail(reminder)).resolves.toMatchObject({\n52:       success: false, error: 'Email preference unavailable',\n53:     });\n54:     expect(send).not.toHaveBeenCalled();\n55:   });\n56: \n57:   test('sends the reminder when emails are enabled', async () => {\n58:     query.mockResolvedValue({ rows: [{ email: reminder.to, emails_muted: false }] });\n59: \n60:     await expect(sendEmail(reminder)).resolves.toMatchObject({ success: true });\n61:     expect(send).toHaveBeenCalledTimes(1);\n62:   });\n63: });",
+      "truncated": false
+    },
+    {
+      "file": "src/services/email/index.js",
+      "reason": "direct import from failing test + source location in diagnostic",
+      "line": 111,
+      "fromLine": 106,
+      "excerpt": "106:             const key = String(e || '').trim().toLowerCase();\n107:             return key && !muted.has(key);\n108:           });\n109: \n110:           if (filteredRecipients.length === 0) {\n111:             console.log(`[Email Service] 🔇 Skipping non-critical email '${template}' (recipient muted emails) to ${recipients.join(', ')}`);\n112:             return { success: true, skipped: true, reason: 'emails_muted' };\n113:           }\n114:         }\n115:       } catch (muteErr) {\n116:         // Non-blocking: if lookup fails, still send.\n117:         console.warn('[Email Service] Could not check emails_muted preference:', muteErr.message);\n118:       }\n119:     }\n120: \n121:     // Importer le template dynamiquement\n122:     let templateModule;\n123:     try {",
+      "truncated": false
+    },
+    {
+      "file": "src/routes/admin.js",
+      "reason": "caller/reference of test symbol",
+      "line": 7106,
+      "fromLine": 7101,
+      "excerpt": "7101:         actionHeading = '',\n7102:         actionSubheading = '',\n7103:         actionItems = ''\n7104:       } = request.body || {};\n7105: \n7106:       const result = await sendEmail({\n7107:         to: email,\n7108:         template: type,\n7109:         data: {\n7110:           artisanName: firstName,\n7111:           missingItems: missingItems,\n7112:           promoMessage: missingItems,  // For interventionup-promo\n7113:           customContent: additionalInfo, // For generic\n7114:           showStoreBadges,\n7115:           additionalMessage: additionalInfo,\n7116:           customSubject,\n7117:           customHeading,\n7118:           actionHeading,",
+      "truncated": false
+    },
+    {
+      "file": "src/routes/artisans.js",
+      "reason": "caller/reference of test symbol",
+      "line": 628,
+      "fromLine": 623,
+      "excerpt": "623:       // Notifier l'admin du nouveau compte créé (Web ou Mobile)\n624:       try {\n625:         const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'heykelm@gmail.com';\n626:         const baseUrl = process.env.FRONTEND_URL || 'https://services.nicehub.app';\n627:         const ctaUrl = `${baseUrl}/admin/artisans/${newArtisan.user_id}`;\n628:         await sendEmail({\n629:           to: adminEmail,\n630:           template: 'admin-new-account',\n631:           data: {\n632:             userEmail: email,\n633:             userId: newArtisan.user_id,\n634:             userName: name || email,\n635:             profileHint: newArtisan.actor_type === 'partner' ? 'Partenaire B2B' : 'Artisan',\n636:             ctaUrl,\n637:           },\n638:         });\n639:       } catch (emailErr) {\n640:         console.warn('Could not send admin new account email:', emailErr.message);",
+      "truncated": false
+    },
+    {
+      "file": "src/routes/auth.js",
+      "reason": "caller/reference of test symbol",
+      "line": 422,
+      "fromLine": 417,
+      "excerpt": "417:         meta.name ||\n418:         (meta.first_name && meta.last_name ? `${meta.first_name} ${meta.last_name}`.trim() : null) ||\n419:         undefined;\n420: \n421:       const adminEmail = process.env.ADMIN_NOTIFICATION_EMAIL || 'heykelm@gmail.com';\n422:       await sendEmail({\n423:         to: adminEmail,\n424:         template: 'admin-new-account',\n425:         data: {\n426:           userEmail: email,\n427:           userId,\n428:           userName,\n429:           profileHint: pr",
+      "truncated": true
+    }
+  ],
+  "scannedSourceFiles": 150,
+  "scannedBytes": 2065372,
+  "elapsedMs": 36.72
+}

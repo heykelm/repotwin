@@ -1,0 +1,6 @@
+{
+  "run": 1,
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: coupon adjusts taxable goods\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-assisted/test/invoice.test.mjs:5\nError: Expected values to be strictly deep-equal:\nDiff:\n  + actual - expected\n\n    {\n      net: 9000,\n  +   tax: 2000,\n  +   total: 11500\n  -   tax: 1800,\n  -   total: 11300\n    }\n\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-assisted/test/invoice.test.mjs:5:48)\n  at Test.runInAsyncScope (node:async_hooks:227:14)\n[Failure 2] Test: full coupon removes goods tax\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-assisted/test/invoice.test.mjs:7\nError: Expected values to be strictly equal:\nDiff:\n- expected: 300\n+ received: 500\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-assisted/test/invoice.test.mjs:7:49)\n  at Test.runInAsyncScope (node:async_hooks:227:14)",
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/combo-pilot-2026-10-30/runner.mjs get-log 1 0 80"
+}

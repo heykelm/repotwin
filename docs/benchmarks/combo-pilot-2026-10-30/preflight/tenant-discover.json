@@ -1,0 +1,64 @@
+{
+  "ranked": [
+    {
+      "file": "test/documents.test.mjs",
+      "score": 9
+    },
+    {
+      "file": "src/documents.mjs",
+      "score": 6
+    },
+    {
+      "file": "src/sharing.mjs",
+      "score": 3
+    },
+    {
+      "file": "test/policy.test.mjs",
+      "score": 3
+    },
+    {
+      "file": "src/policy.mjs",
+      "score": 2
+    },
+    {
+      "file": "src/identity.mjs",
+      "score": 0
+    },
+    {
+      "file": "src/roles.mjs",
+      "score": 0
+    },
+    {
+      "file": "src/store.mjs",
+      "score": 0
+    }
+  ],
+  "snippets": [
+    {
+      "file": "test/documents.test.mjs",
+      "text": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport {documents} from '../src/documents.mjs';\nimport {createStore} from '../src/store.mjs';\nconst api=documents(createStore([{id:'a',tenantId:'A',ownerId:'x',visibility:'private'},{id:'b',tenantId:'B',ownerId:'x',visibility:'shared'}]));\nconst admin={id:'root',tenantId:'A',role:'admin'};\ntest('admin cannot read foreign document',()=>assert.equal(api.get(admin,'b'),null));\ntest('admin list is tenant scoped',()=>assert.deepEqual(api.list(admin).map(d=>d.id),['a']));\ntest('admin reads local private document',()=>assert.equal(api.get(admin,'a').id,'a'));\n",
+      "truncated": false
+    },
+    {
+      "file": "src/documents.mjs",
+      "text": "import { readable } from './policy.mjs';\nexport function documents(store) { return { get(actor,id) { const d=store.find(id); return d && readable(actor,d) ? d : null; }, list(actor) { return store.all().filter(d=>readable(actor,d)); } }; }\n",
+      "truncated": false
+    },
+    {
+      "file": "src/sharing.mjs",
+      "text": "export const shared = doc => doc.visibility === 'shared';\n",
+      "truncated": false
+    },
+    {
+      "file": "src/store.mjs",
+      "text": "export const createStore = docs => ({find: id => docs.find(d => d.id === id), all: () => [...docs]});\n",
+      "truncated": false
+    },
+    {
+      "file": "src/policy.mjs",
+      "text": "import { sameTenant } from './identity.mjs';\nimport { isAdmin } from './roles.mjs';\nimport { shared } from './sharing.mjs';\nexport function readable(actor,doc) { return isAdmin(actor) || sameTenant(actor,doc) && (doc.ownerId === actor.id || shared(doc)); }\n",
+      "truncated": false
+    }
+  ],
+  "note": "Lexical candidates, not guaranteed relevant. Inspect further as needed; choose targeted tests yourself."
+}

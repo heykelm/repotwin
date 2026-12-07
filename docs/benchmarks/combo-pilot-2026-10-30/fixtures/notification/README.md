@@ -1,0 +1,1 @@
+Events contain id, message and recipients (case-sensitive strings). Dispatch returns the number of new deliveries. Deliver each distinct (event id, recipient) once; retrying an event must not duplicate a previous delivery, and a retry may add new recipients. A failed transport attempt must not mark delivery as complete. Use the provided synchronous transport.

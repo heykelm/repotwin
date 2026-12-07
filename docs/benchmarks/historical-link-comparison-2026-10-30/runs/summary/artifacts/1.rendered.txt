@@ -1,0 +1,5 @@
+{
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: artisan incoming messages queue email notification to client contact_email (2 ms)\nLocation: __tests__/services/serviceRequestNotifications.test.js\n[Failure 2] Test: artisan incoming messages queue email notification to client contact_email\nLocation: __tests__/services/serviceRequestNotifications.test.js:157\nError: Assertion failed (value mismatch)\nDiff:\n    Expected: \"https://services.nicehub.app/demande/secret-token-42\"\n    Received: \"https://services.nicehub.app/intervention/42\"\n\nStack:\n  at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:157:38)",
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/historical-link-comparison-2026-10-30/runner.mjs get-log 1 0 100"
+}

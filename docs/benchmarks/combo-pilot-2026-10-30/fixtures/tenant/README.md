@@ -1,0 +1,1 @@
+All document reads and lists are confined to the actor tenant. Inside a tenant, admins may read all documents; members may read their own documents or documents marked shared. Unknown ids return null; lists contain only readable documents. No actor, including admins, may cross tenant boundaries.

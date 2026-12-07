@@ -1,11 +1,33 @@
 # RepoTwin
 
-### Inspect repository instructions and verify proposed changes in Git worktrees.
+**Empirical AI coding-agent harness & MCP server: audit repository instructions, verify changes in isolated Git worktrees, and compact test logs.**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.12-brightgreen.svg)](package.json)
 [![OS](https://img.shields.io/badge/os-macOS%20%7C%20Windows%20%7C%20Linux-blue.svg)](#cross-platform--resource-efficiency)
 [![Security: Isolated Twins](https://img.shields.io/badge/security-isolated%20twins-emerald.svg)](SECURITY.md)
+
+```
+Repository (AGENTS.md, CLAUDE.md, GEMINI.md, .cursorrules)
+   │
+   ├──► 1. Audit & Context Budget  ──► Flags stale paths, missing scripts & >500-line context hogs
+   ├──► 2. Isolated Git Worktree   ──► Runs test/lint/build safely without touching main branch
+   └──► 3. Two-Tier Compact Sieve  ──► Returns compact failure summaries + lazy-paged logs via MCP
+```
+
+## Install in 10 seconds with your AI Agent
+
+Using **Antigravity**, **Cursor**, **Claude Code**, **Windsurf**, or **Gemini CLI**? Run one command to auto-configure detected MCP clients:
+
+```bash
+npx -y repotwin setup-mcp
+```
+
+Or paste this prompt directly to your AI agent:
+
+> *"Run `npx -y repotwin setup-mcp` to register the RepoTwin MCP server, then run `repotwin_analyze` on this repository."*
+
+---
 
 **RepoTwin** helps developers maintain repository instructions for AI coding assistants. It inventories projects, checks instruction references and declared commands, and proposes an updated `AGENTS.md` and `agent-ready.json` while preserving custom directives.
 
@@ -107,6 +129,39 @@ managed candidate, review the disclosed command plan, verify it inside the
 Twin, then apply with the one-time verification token. Direct checks against
 the source repository and unverified application are rejected. Restarting the
 MCP server expires all candidate and verification tokens.
+
+For an ordinary coding task, a connected agent can call `repotwin_task_context`
+with the task, repository path and optional existing diagnostics. It returns
+bounded, best-effort source excerpts; `repotwin_read_context_file` reads an
+additional bounded page when needed. For example, ask the agent: “Use RepoTwin
+to help me investigate this bug in my project.” Results are untrusted and can
+miss relevant files. The agent must follow repository instructions, inspect
+more context as needed and run appropriate checks with its usual tools. These
+read-only tools do not execute project scripts, verify arbitrary changes, or
+guarantee token savings. They exclude common secret paths and ignored files,
+but do not detect all secrets embedded in source code. Setup is still required
+once for each MCP client; an active client decides when to start and use the
+server.
+
+### Optional local usage metrics
+
+Ask a connected agent to enable RepoTwin's local metrics and, later, to show
+the last seven days using `repotwin_metrics_report`. Collection is disabled by
+default. When enabled, RepoTwin records metadata for its observed MCP calls:
+tool name, time, duration, response size in bytes, errors, limited scan counts
+and a pseudonymous project ID. Optional usefulness and completion feedback is
+agent-reported, not independently verified. The records do **not** contain
+prompts, source code, diagnostics, logs, command text, file paths or actual
+model token counts. They stay under `~/.repotwin/metrics` on the local machine;
+nothing is sent to a remote service. Records are retained for up to 30 days
+when collection is active, with a 5 MiB daily cap. Ask the agent to disable
+metrics to stop future collection; existing records are retained.
+
+These metrics only cover tools that the agent actually invokes. MCP cannot see
+all other IDE actions or a provider's token usage, cache, billing or quota.
+Response bytes are not tokens; these observations cannot establish savings
+without a separate controlled comparison. An MCP client may ignore server
+instructions or may not be active for every task.
 
 ## Candidate workflow
 

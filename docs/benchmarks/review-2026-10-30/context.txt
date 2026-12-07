@@ -1,0 +1,7 @@
+success: -1 B compact vs raw (matched run)
+assertion: +1922 B compact vs raw (matched run)
+multiline: +1952 B compact vs raw (matched run)
+multiple-errors: +4872 B compact vs raw (matched run)
+large-logs: +1488 B compact vs raw (matched run)
+typescript-errors: +973 B compact vs raw (matched run)
+Results: /Users/hmannai/Downloads/repotwin/docs/benchmarks/review-2026-10-30/context-benchmark.json

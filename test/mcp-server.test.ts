@@ -134,6 +134,8 @@ describe('RepoTwin MCP safety workflow', () => {
     }));
     expect(prepared.status).toBe('verified_ready_for_review');
     expect(prepared.canApply).toBe(true);
+    expect(prepared.scriptsExecuted).toBe(false);
+    expect(prepared.totalCommandsExecuted).toBe(0);
     expect(prepared.candidateId).toBeDefined();
     expect(prepared.verificationToken).toBeDefined();
     // Repo must still have its original content untouched

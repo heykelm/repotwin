@@ -1,0 +1,38 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
++ []
+- [
+-   {
+-     id: 'SR-37_candidate',
+-     name: 'user_inboxes',
+-     patch: {
+-       unread_count: 0
+-     },
+-     sub: 'entries',
+-     user: 'owner'
+-   }
+- ]
+
+    at file:///Users/hmannai/Downloads/repotwin/docs/benchmarks/historical-services-2026-10-30/oracle.mjs:19:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [],
+  expected: [
+    {
+      name: 'user_inboxes',
+      user: 'owner',
+      sub: 'entries',
+      id: 'SR-37_candidate',
+      patch: { unread_count: 0 }
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1

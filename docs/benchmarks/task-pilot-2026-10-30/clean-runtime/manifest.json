@@ -1,0 +1,28 @@
+{
+  "temporaryRoot": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_",
+  "repos": {
+    "two-tier": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/two-tier",
+    "silent-failures": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/silent-failures",
+    "normal": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-birzrz3_/normal"
+  },
+  "runnerSha256": "c9e1af5ab959a767d28eb821af1d3461b7398ea913fa7e96189b908a13a8ce3e",
+  "sieveSha256": "6fe16b989e8e8b0b6a9928e4191f2e0369fbdbddd83d1901390732b8be7825dc",
+  "baselineCommit": "844420799c02a9bc7f664a434bfd978aee7e1d2c",
+  "visibleTestSha256": "5792296091c77c9d2b0061601fb12477da7338641738c44d41b72a61a1ce3e3f",
+  "visibleTestCount": 27,
+  "initialOracle": {
+    "passed": false,
+    "visibleTestsIntact": true,
+    "sourceChanged": false,
+    "otherTrackedChanges": [],
+    "hiddenExitCode": 1,
+    "hiddenOutput": "",
+    "hiddenError": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    merchandiseCents: 7200,\n+   shippingCents: 0,\n+   totalCents: 7200\n-   shippingCents: 750,\n-   totalCents: 7950\n  }\n\n    at file:///Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/tmp6_suubcc.mjs:17:53 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: { merchandiseCents: 7200, shippingCents: 0, totalCents: 7200 },\n  expected: { merchandiseCents: 7200, shippingCents: 750, totalCents: 7950 },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.1\n"
+  },
+  "order": [
+    "two-tier",
+    "silent-failures",
+    "normal"
+  ],
+  "model": "gpt-6.1-sol"
+}

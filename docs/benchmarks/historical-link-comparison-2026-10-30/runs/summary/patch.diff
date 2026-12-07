@@ -1,0 +1,24 @@
+diff --git a/src/services/serviceRequestNotifications.js b/src/services/serviceRequestNotifications.js
+index 34b1cbf..7fda234 100644
+--- a/src/services/serviceRequestNotifications.js
++++ b/src/services/serviceRequestNotifications.js
+@@ -180,7 +180,7 @@ export async function notifyServiceRequestActivity(dbClient, {
+   message = null,
+ }) {
+   const row = (await dbClient.query(`SELECT r.id, r.creator_user_id, r.assigned_artisan_id, r.need, r.trade, r.address,
+-    r.contact_email, r.contact_name, r.public_token_hash,
++    r.contact_email, r.contact_name, r.public_token, r.public_token_hash,
+     COALESCE(c.candidate_user_id,$3::uuid) AS candidate_user_id,
+     c.id AS resolved_conversation_id
+     FROM service_requests r LEFT JOIN service_request_conversations c ON c.request_id=r.id AND (c.id=$2 OR ($2 IS NULL AND c.candidate_user_id=COALESCE($3::uuid, r.assigned_artisan_id)))
+@@ -258,7 +258,9 @@ export async function notifyServiceRequestActivity(dbClient, {
+ 
+       const clientFirstName = (row.contact_name || '').trim().split(/\s+/)[0] || 'Bonjour';
+       const frontendUrl = (process.env.FRONTEND_URL || 'https://services.nicehub.app').replace(/\/$/, '');
+-      const trackUrl = customTrackUrl || `${frontendUrl}/intervention/${requestId}`;
++      const trackUrl = customTrackUrl || (row.public_token
++        ? `${frontendUrl}/demande/${row.public_token}`
++        : `${frontendUrl}/intervention/${requestId}`);
+ 
+       let activityType = 'message';
+       if (type === 'SERVICE_REQUEST_VISIT_PROPOSED') activityType = 'visit_proposed';

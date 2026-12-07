@@ -1,0 +1,15 @@
+# Pilote combiné — protocole fixé avant les appels IA
+
+Trois mini-dépôts synthétiques, six modules de production chacun, deux fichiers de tests chacun. Tâches : facture avec taxes après remise ; visibilité de documents entre clients ; idempotence de notifications par événement et destinataire. Les tâches nécessitent de suivre des imports, mais restent petites : ce lot ne représente pas un grand dépôt de production et ne permet pas d'étudier un seuil de grande taille.
+
+Une paire par tâche : agent habituel et agent assisté. Ordre : facture habituel/assisté ; documents assisté/habituel ; notifications habituel/assisté. Maximum six sessions `gpt-6.1-sol`, low, 240 secondes chacune, sans retries. Arrêt au premier appel échoué ou non mesuré. Les outils locaux ont été prévalidés avec un chemin absolu Node24.22.1.
+
+Les deux bras peuvent lire les mêmes fichiers, utiliser rg, regrouper leurs commandes et sélectionner des tests. Ils doivent commencer par les tests en échec et finir par la suite complète. Le bras assisté dispose en plus d'un classement lexical déterministe depuis TASK.md, avec un saut d'imports, au plus cinq extraits totalisant 6000 caractères. Il peut choisir de ne pas l'utiliser. Ce sélecteur ne reçoit aucune indication sur le fichier fautif ni les patchs de référence. Sa sortie et son temps local sont enregistrés. Il est payé en contexte quand l'agent le consulte, sans modèle de préparation supplémentaire.
+
+Le rendu assisté utilise le sieve RepoTwin archivé, renvoie seulement son résumé (pas les objets structurés dupliqués) et offre des logs paginés. C'est un adaptateur shell expérimental, pas le MCP produit. L'enveloppe native MCP n'est pas mesurée. Le choix de tests ciblés reste à l'agent ; cette expérience n'implémente pas un sélecteur automatique de tests.
+
+Chaque paire partage exactement la même baseline. Prévalidation : erreurs publiques présentes et oracle externe refusant la baseline ; correction de référence acceptée par tests et oracle. Les oracles/patchs ne sont pas présentés aux agents. Les candidats vivent dans des répertoires distincts ; les helpers restent hors de ces répertoires et sont hachés. Cette séparation évite leur modification normale, mais n'est pas une isolation de sécurité empêchant toute lecture externe : les traces sont à inspecter.
+
+Conserver usage fournisseur entrée/cache/sortie, commandes et sorties, contexte retourné, lectures de logs, tests ciblés/complets, durée, patch final. L'orchestrateur relance une suite complète et l'oracle, vérifie les fichiers immuables et les changements de production. Les compteurs couvrent les sessions expérimentales, pas les échanges avec le superviseur ou Sol pour préparer le banc. Entrée en cache incluse dans entrée totale ; raisonnement inclus dans sortie totale. Aucun usage absent n'est compté comme zéro.
+
+Ce lot exploratoire n'isole pas chaque facteur : pas d'ablation, aucune répétition par paire, cache non contrôlé et ordre fixé. Rapporter par tâche et à qualité égale ; aucun gain causal, tarif facturé ou durée de forfait ne peut être déduit directement.

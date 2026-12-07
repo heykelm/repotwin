@@ -1,0 +1,2 @@
+{"action":"check","mode":"summary","run":1,"tests":["__tests__/services/serviceRequestNotifications.test.js","__tests__/services/serviceRequestRules.test.js"],"fullSelectedSuite":true,"exitCode":1,"runtime":"v24.22.1","rawBytes":7263,"returnedBytes":923}
+{"action":"check","mode":"summary","run":2,"tests":["__tests__/services/serviceRequestNotifications.test.js","__tests__/services/serviceRequestRules.test.js"],"fullSelectedSuite":true,"exitCode":0,"runtime":"v24.22.1","rawBytes":6531,"returnedBytes":270}

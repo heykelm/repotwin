@@ -1,0 +1,63 @@
+✖ coupon adjusts taxable goods (3.945292ms)
+✔ mixed rates without coupon (0.227ms)
+✖ full coupon removes goods tax (0.304958ms)
+✔ coupon rounding (1.144958ms)
+✔ tax rounding (0.746833ms)
+✔ quantity validation (0.248375ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 4
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 85.409334
+
+✖ failing tests:
+
+test at test/invoice.test.mjs:5:1
+✖ coupon adjusts taxable goods (3.945292ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    {
+      net: 9000,
+  +   tax: 2000,
+  +   total: 11500
+  -   tax: 1800,
+  -   total: 11300
+    }
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice/test/invoice.test.mjs:5:48)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { net: 9000, tax: 2000, total: 11500 },
+    expected: { net: 9000, tax: 1800, total: 11300 },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/invoice.test.mjs:7:1
+✖ full coupon removes goods tax (0.304958ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 300
+  
+      at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice/test/invoice.test.mjs:7:49)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 300,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

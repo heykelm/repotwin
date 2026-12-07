@@ -1,0 +1,14 @@
+✔ coupon adjusts taxable goods (1.956875ms)
+✔ mixed rates without coupon (0.14725ms)
+✔ full coupon removes goods tax (0.149917ms)
+✔ coupon rounding (0.620833ms)
+✔ tax rounding (0.705625ms)
+✔ quantity validation (0.2715ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 81.124667

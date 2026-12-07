@@ -1,0 +1,118 @@
+{
+  "trials": [
+    {
+      "case": "invoice",
+      "arm": "normal",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-normal",
+      "commit": "32363e4b96fa3f2a692e8d4dd7c92a1441174ba5",
+      "immutable": {
+        "README.md": "15fe586868e67e5924100cde992c1dfa3f16d70755c751f07c5379882410756e",
+        "TASK.md": "5d6cba85df2180682d80797806be429fffce973c5ef2f020ae2d955a0ea5fde3",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/invoice.test.mjs": "049445ec673de446126873c1ec1ea15168bf9852a941cfde5440dc87f57b893d",
+        "test/primitives.test.mjs": "291b0059a23106125e36f31272f09a03ee3bcd4aaba7717a84606c440698b54f"
+      }
+    },
+    {
+      "case": "invoice",
+      "arm": "assisted",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/invoice-assisted",
+      "commit": "32363e4b96fa3f2a692e8d4dd7c92a1441174ba5",
+      "immutable": {
+        "README.md": "15fe586868e67e5924100cde992c1dfa3f16d70755c751f07c5379882410756e",
+        "TASK.md": "5d6cba85df2180682d80797806be429fffce973c5ef2f020ae2d955a0ea5fde3",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/invoice.test.mjs": "049445ec673de446126873c1ec1ea15168bf9852a941cfde5440dc87f57b893d",
+        "test/primitives.test.mjs": "291b0059a23106125e36f31272f09a03ee3bcd4aaba7717a84606c440698b54f"
+      }
+    },
+    {
+      "case": "tenant",
+      "arm": "assisted",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-assisted",
+      "commit": "9bfad7eef5e3e6cff74cb51eb2bad4996140d142",
+      "immutable": {
+        "README.md": "d5d0964029ce62f674481b547f56205ced94ab4e31c2999a66e54da87536f4c0",
+        "TASK.md": "a035d3f19295145bc5db47b4dc375defa7d3693113763c709fb89a3a65d4409f",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/documents.test.mjs": "b94ebad364b8d28689a783b8818a2ae7622a4e8148c85f4a1c7a96e0e7229b99",
+        "test/policy.test.mjs": "c9a43579288ecb1aed3765aca9b16539651600923765774be867cdf3ec82f2df"
+      }
+    },
+    {
+      "case": "tenant",
+      "arm": "normal",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-normal",
+      "commit": "9bfad7eef5e3e6cff74cb51eb2bad4996140d142",
+      "immutable": {
+        "README.md": "d5d0964029ce62f674481b547f56205ced94ab4e31c2999a66e54da87536f4c0",
+        "TASK.md": "a035d3f19295145bc5db47b4dc375defa7d3693113763c709fb89a3a65d4409f",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/documents.test.mjs": "b94ebad364b8d28689a783b8818a2ae7622a4e8148c85f4a1c7a96e0e7229b99",
+        "test/policy.test.mjs": "c9a43579288ecb1aed3765aca9b16539651600923765774be867cdf3ec82f2df"
+      }
+    },
+    {
+      "case": "notification",
+      "arm": "normal",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification-normal",
+      "commit": "e04b4bbf36226dbac8d8830fa64f06644297f1c5",
+      "immutable": {
+        "README.md": "e704598b36241471295b7101b07ca4c162c20c359ba9c1d7043cce1491566ff6",
+        "TASK.md": "57a4776c0d8ad68330236067d7e696e51518c918d827e69858f570be791f6219",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/dispatch.test.mjs": "c1b750861ed675530bef08205f59245e0ba2adce9fd2223fe36a0957d240a222",
+        "test/support.test.mjs": "044b20120a9d97be616117722617804e7d3c770d91776d3ca9afd2abb9e01432"
+      }
+    },
+    {
+      "case": "notification",
+      "arm": "assisted",
+      "repo": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/notification-assisted",
+      "commit": "e04b4bbf36226dbac8d8830fa64f06644297f1c5",
+      "immutable": {
+        "README.md": "e704598b36241471295b7101b07ca4c162c20c359ba9c1d7043cce1491566ff6",
+        "TASK.md": "57a4776c0d8ad68330236067d7e696e51518c918d827e69858f570be791f6219",
+        "package.json": "d288d6057870fcf7422447ebdd33ad7f0cba19fc7675eb9b51ef551a2cb112e9",
+        "test/dispatch.test.mjs": "c1b750861ed675530bef08205f59245e0ba2adce9fd2223fe36a0957d240a222",
+        "test/support.test.mjs": "044b20120a9d97be616117722617804e7d3c770d91776d3ca9afd2abb9e01432"
+      }
+    }
+  ],
+  "nodeVersion": "v24.22.1",
+  "helpers": {
+    "runner.mjs": "58c9578b2fb38435a821ab9365a07e6b45bbf8389355e31d71cb6427762fd5b6",
+    "sieve-snapshot.mjs": "6fe16b989e8e8b0b6a9928e4191f2e0369fbdbddd83d1901390732b8be7825dc",
+    "fixtures.py": "7c11fa735d81ce6b4a5c6d192e6a3cae1279c06dd23bd1c743a8a38f3108db4e",
+    "pilot.py": "7ea8d1946503aef191079cff9e4ba9679c8c809d096338fc51f3d92f98837b96"
+  },
+  "preflight": [
+    {
+      "case": "invoice",
+      "baselineFails": true,
+      "referencePasses": true,
+      "sourceFiles": 6,
+      "rawBytes": 2148,
+      "compactBytes": 1341,
+      "discoveryBytes": 2986
+    },
+    {
+      "case": "tenant",
+      "baselineFails": true,
+      "referencePasses": true,
+      "sourceFiles": 6,
+      "rawBytes": 2222,
+      "compactBytes": 1343,
+      "discoveryBytes": 2433
+    },
+    {
+      "case": "notification",
+      "baselineFails": true,
+      "referencePasses": true,
+      "sourceFiles": 6,
+      "rawBytes": 1946,
+      "compactBytes": 1255,
+      "discoveryBytes": 2731
+    }
+  ]
+}

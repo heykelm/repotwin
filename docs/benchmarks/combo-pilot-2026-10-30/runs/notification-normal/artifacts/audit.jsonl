@@ -1,0 +1,2 @@
+{"action":"check","mode":"normal","run":1,"selected":["test/dispatch.test.mjs","test/support.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":1,"rawBytes":1957,"returnedBytes":1957}
+{"action":"check","mode":"normal","run":2,"selected":["test/dispatch.test.mjs","test/support.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":0,"rawBytes":328,"returnedBytes":328}

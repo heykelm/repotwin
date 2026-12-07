@@ -1,0 +1,14 @@
+=== BENCHMARK TWO-TIER (Lazy Logs) vs RAW ===
+
+| Fixture | Raw Response | Two-Tier Response | Delta Bytes | Sentinels Present in Summary? |
+| :--- | ---: | ---: | ---: | :---: |
+{"fixture":"assertion","truncated":false,"summarySentinels":false,"fetchedSentinels":true,"rawBytes":1809,"twoTierBytes":2706,"fetchBytes":1264}
+| assertion | 1809 B | 2706 B | +897 B (49.6%) | ⚠️ Partial |
+{"fixture":"multiline","truncated":false,"summarySentinels":false,"fetchedSentinels":true,"rawBytes":2090,"twoTierBytes":2744,"fetchBytes":1553}
+| multiline | 2090 B | 2744 B | +654 B (31.3%) | ⚠️ Partial |
+{"fixture":"multiple-errors","truncated":false,"summarySentinels":false,"fetchedSentinels":true,"rawBytes":3939,"twoTierBytes":5650,"fetchBytes":3382}
+| multiple-errors | 3939 B | 5650 B | +1711 B (43.4%) | ⚠️ Partial |
+{"fixture":"large-logs","truncated":true,"summarySentinels":false,"fetchedSentinels":false,"rawBytes":67021,"twoTierBytes":2273,"fetchBytes":66478,"summary":"❌ FAILED: 1 failure detected in test execution.\nDiagnostic output:\n  NOISE_0697 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0698 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0699 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0700 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0701 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0702 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0703 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0704 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0705 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0706 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0707 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0708 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0709 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0710 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n  NOISE_0711 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}
+| large-logs | 67021 B | 2273 B | -64748 B (-96.6%) | ⚠️ Partial |
+{"fixture":"typescript-errors","truncated":false,"summarySentinels":true,"fetchedSentinels":true,"rawBytes":1080,"twoTierBytes":1766,"fetchBytes":528}
+| typescript-errors | 1080 B | 1766 B | +686 B (63.5%) | ✅ Yes |

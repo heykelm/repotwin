@@ -1,0 +1,64 @@
+{
+  "ranked": [
+    {
+      "file": "test/invoice.test.mjs",
+      "score": 7
+    },
+    {
+      "file": "src/invoice.mjs",
+      "score": 5
+    },
+    {
+      "file": "test/primitives.test.mjs",
+      "score": 5
+    },
+    {
+      "file": "src/delivery.mjs",
+      "score": 4
+    },
+    {
+      "file": "src/tax.mjs",
+      "score": 4
+    },
+    {
+      "file": "src/coupon.mjs",
+      "score": 3
+    },
+    {
+      "file": "src/cart.mjs",
+      "score": 2
+    },
+    {
+      "file": "src/money.mjs",
+      "score": 1
+    }
+  ],
+  "snippets": [
+    {
+      "file": "test/invoice.test.mjs",
+      "text": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { invoice } from '../src/invoice.mjs';\nconst line = (unitCents,rate=20) => ({unitCents,rate,quantity:1});\ntest('coupon adjusts taxable goods',()=>assert.deepEqual(invoice({lines:[line(10000)],couponPercent:10,deliveryCents:500}),{net:9000,tax:1800,total:11300}));\ntest('mixed rates without coupon',()=>assert.deepEqual(invoice({lines:[line(1000,20),line(2000,5)]}),{net:3000,tax:300,total:3300}));\ntest('full coupon removes goods tax',()=>assert.equal(invoice({lines:[line(1000)],couponPercent:100,deliveryCents:300}).total,300));\n",
+      "truncated": false
+    },
+    {
+      "file": "src/invoice.mjs",
+      "text": "import { subtotal } from './cart.mjs';\nimport { discounted } from './coupon.mjs';\nimport { tax } from './tax.mjs';\nimport { delivery } from './delivery.mjs';\nexport function invoice(order) {\n const lines = order.lines.map(line => { const base = subtotal(line); const net = discounted(base, order.couponPercent ?? 0); return {net, tax: tax(base, line.rate)}; });\n const net = lines.reduce((n,l) => n+l.net,0); const vat = lines.reduce((n,l) => n+l.tax,0);\n return {net, tax:vat, total:net+vat+delivery(order)};\n}\n",
+      "truncated": false
+    },
+    {
+      "file": "test/primitives.test.mjs",
+      "text": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport { discounted } from '../src/coupon.mjs';\nimport { tax } from '../src/tax.mjs';\nimport { subtotal } from '../src/cart.mjs';\ntest('coupon rounding',()=>assert.equal(discounted(333,10),300));\ntest('tax rounding',()=>assert.equal(tax(101,5),5));\ntest('quantity validation',()=>assert.throws(()=>subtotal({quantity:0,unitCents:20})));\n",
+      "truncated": false
+    },
+    {
+      "file": "src/cart.mjs",
+      "text": "export function subtotal(line) { if (!Number.isInteger(line.quantity) || line.quantity < 1) throw new RangeError('quantity'); return line.unitCents * line.quantity; }\n",
+      "truncated": false
+    },
+    {
+      "file": "src/coupon.mjs",
+      "text": "import { roundCents } from './money.mjs';\nexport const discounted = (cents, percent) => roundCents(cents * (100 - percent) / 100);\n",
+      "truncated": false
+    }
+  ],
+  "note": "Lexical candidates, not guaranteed relevant. Inspect further as needed; choose targeted tests yourself."
+}

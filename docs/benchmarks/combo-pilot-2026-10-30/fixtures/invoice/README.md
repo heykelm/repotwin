@@ -1,0 +1,1 @@
+Amounts are integer cents. A percent coupon is applied to each line subtotal, rounded to nearest cent. Tax is then rounded per discounted line using its rate. Delivery is an untaxed flat fee, added once. The invoice total is discounted goods plus their tax plus delivery. Zero quantity is rejected.

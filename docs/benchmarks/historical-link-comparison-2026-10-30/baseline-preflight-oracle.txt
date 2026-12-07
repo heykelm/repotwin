@@ -1,0 +1,36 @@
+(node:95127) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL __tests__/services/historicalOracle.private.test.js
+  ✕ selects token and uses it for guest URL (3 ms)
+  ✓ uses old intervention URL when token absent
+  ✓ honors explicitly supplied URL
+  ✓ does not email a requester for their own message
+
+  ● selects token and uses it for guest URL
+
+    expect(received).toMatch(expected)
+
+    Expected pattern: /\br\.public_token\s*[,\s]/
+    Received string:  "SELECT r.id, r.creator_user_id, r.assigned_artisan_id, r.need, r.trade, r.address,
+        r.contact_email, r.contact_name, r.public_token_hash,
+        COALESCE(c.candidate_user_id,$3::uuid) AS candidate_user_id,
+        c.id AS resolved_conversation_id
+        FROM service_requests r LEFT JOIN service_request_conversations c ON c.request_id=r.id AND (c.id=$2 OR ($2 IS NULL AND c.candidate_user_id=COALESCE($3::uuid, r.assigned_artisan_id)))
+        WHERE r.id=$1"
+
+       8 | function dbFor(token) { return {query:jest.fn(async sql=>{if(sql.includes('FROM service_requests'))return {rows:[{id:42,creator_user_id:null,assigned_artisan_id:'artisan',contact_email:'test@example.test',contact_name:'Test Person',trade:'plumber',address:'Nice',...(/\br\.public_token\s*[,\s]/.test(sql)?{public_token:token}:{})}]};if(sql.includes('FROM artisans'))return {rows:[{company_name:'Example'}]};return {rows:[]};})}; }
+       9 | const activity={requestId:42,conversationId:5,senderUserId:'artisan',senderRole:'artisan',eventKey:'e',type:'SERVICE_REQUEST_MESSAGE'};
+    > 10 | test('selects token and uses it for guest URL',async()=>{const db=dbFor('fake-token');await notifyServiceRequestActivity(db,activity);expect(db.query.mock.calls[0][0]).toMatch(/\br\.public_token\s*[,\s]/);expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://services.nicehub.app/demande/fake-token');});
+         |                                                                                                                                                                         ^
+      11 | test('uses old intervention URL when token absent',async()=>{await notifyServiceRequestActivity(dbFor(null),activity);expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://services.nicehub.app/intervention/42');});
+      12 | test('honors explicitly supplied URL',async()=>{await notifyServiceRequestActivity(dbFor('fake-token'),{...activity,trackUrl:'https://example.test/custom'});expect(queue.mock.calls[0][1].data.trackUrl).toBe('https://example.test/custom');});
+      13 | test('does not email a requester for their own message',async()=>{await notifyServiceRequestActivity(dbFor('fake-token'),{...activity,senderUserId:null,senderRole:'requester'});expect(queue).not.toHaveBeenCalled();});
+
+      at Object.<anonymous> (__tests__/services/historicalOracle.private.test.js:10:169)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 3 passed, 4 total
+Snapshots:   0 total
+Time:        0.089 s
+Ran all test suites within paths "__tests__/services/historicalOracle.private.test.js".
+

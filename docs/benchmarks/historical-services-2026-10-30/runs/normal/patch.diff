@@ -1,0 +1,44 @@
+diff --git a/src/routes/serviceRequests.js b/src/routes/serviceRequests.js
+index d46efe2..d0b6247 100644
+--- a/src/routes/serviceRequests.js
++++ b/src/routes/serviceRequests.js
+@@ -2120,7 +2120,7 @@ export async function serviceRequestRoutes(fastify) {
+       WHERE request_id=$1 AND conversation_id=$2 AND sender_role=$3 AND id<=$4 AND read_at IS NULL`,
+       [request.id, conversation.id, senderRole, throughId]);
+     if (reader.userId) {
+-      await resetServiceRequestInboxUnread(reader.userId, request.id);
++      await resetServiceRequestInboxUnread(reader.userId, request.id, conversation.candidate_user_id);
+     }
+     return { read: true, updated: result.rowCount };
+   });
+diff --git a/src/services/serviceRequestNotifications.js b/src/services/serviceRequestNotifications.js
+index a2e87d5..870f1f6 100644
+--- a/src/services/serviceRequestNotifications.js
++++ b/src/services/serviceRequestNotifications.js
+@@ -572,18 +572,18 @@ export async function notifyRequestCancelled(dbClient, {
+ 
+ /**
+  * Réinitialise à 0 le compteur de messages non lus dans Firestore (user_inboxes)
+- * pour un utilisateur spécifique et un dossier SR donné.
++ * pour un utilisateur spécifique et la conversation du candidat dans un dossier SR.
+  */
+-export async function resetServiceRequestInboxUnread(userId, requestId) {
+-  if (!userId || !requestId) return;
++export async function resetServiceRequestInboxUnread(userId, requestId, candidateId) {
++  if (!userId || !requestId || !candidateId) return;
+   try {
+-    const admin = getFirebaseAdmin();
+-    if (!admin) return;
++    const admin = await getFirebaseAdmin();
++    if (!admin?.firestore) return;
+     const firestore = admin.firestore();
+-    const entryId = `SR-${requestId}_${userId}`;
+-    await firestore.collection('user_inboxes').doc(userId).collection('entries').doc(entryId).set({
++    const entryId = `SR-${requestId}_${candidateId}`;
++    await firestore.collection('user_inboxes').doc(userId).collection('entries').doc(entryId).update({
+       unread_count: 0,
+-    }, { merge: true });
++    });
+   } catch (err) {
+     console.warn('[resetServiceRequestInboxUnread] Firestore inbox reset warning:', err.message);
+   }

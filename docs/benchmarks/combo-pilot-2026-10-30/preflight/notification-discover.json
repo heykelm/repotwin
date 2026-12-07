@@ -1,0 +1,64 @@
+{
+  "ranked": [
+    {
+      "file": "src/recipients.mjs",
+      "score": 3
+    },
+    {
+      "file": "test/dispatch.test.mjs",
+      "score": 3
+    },
+    {
+      "file": "src/dispatch.mjs",
+      "score": 2
+    },
+    {
+      "file": "src/key.mjs",
+      "score": 2
+    },
+    {
+      "file": "test/support.test.mjs",
+      "score": 2
+    },
+    {
+      "file": "src/render.mjs",
+      "score": 1
+    },
+    {
+      "file": "src/transport.mjs",
+      "score": 1
+    },
+    {
+      "file": "src/ledger.mjs",
+      "score": 0
+    }
+  ],
+  "snippets": [
+    {
+      "file": "src/recipients.mjs",
+      "text": "export const uniqueRecipients = recipients => [...new Set(recipients)];\n",
+      "truncated": false
+    },
+    {
+      "file": "test/dispatch.test.mjs",
+      "text": "import { test } from 'node:test';\nimport assert from 'node:assert/strict';\nimport {dispatcher} from '../src/dispatch.mjs';\nimport {createLedger} from '../src/ledger.mjs';\nimport {recordingTransport} from '../src/transport.mjs';\ntest('fanout reaches distinct recipients',()=>{const t=recordingTransport();const send=dispatcher(createLedger(),t);assert.equal(send({id:'e',message:'hello',recipients:['a','b']}),2);});\ntest('retry can add a recipient',()=>{const send=dispatcher(createLedger(),recordingTransport());send({id:'e',message:'hi',recipients:['a']});assert.equal(send({id:'e',message:'hi',recipients:['a','c']}),1);});\ntest('repeat is idempotent',()=>{const send=dispatcher(createLedger(),recordingTransport());send({id:'e',message:'hi',recipients:['a']});assert.equal(send({id:'e',message:'hi',recipients:['a']}),0);});\n",
+      "truncated": false
+    },
+    {
+      "file": "src/dispatch.mjs",
+      "text": "import {deliveryKey} from './key.mjs';\nimport {uniqueRecipients} from './recipients.mjs';\nimport {render} from './render.mjs';\nexport function dispatcher(ledger, transport) { return event => { let count=0; for(const recipient of uniqueRecipients(event.recipients)) { const key=deliveryKey(event.id,recipient); if(ledger.has(key)) continue; transport.send(recipient,render(event)); ledger.mark(key); count++; } return count; }; }\n",
+      "truncated": false
+    },
+    {
+      "file": "src/ledger.mjs",
+      "text": "export const createLedger = () => { const keys=new Set(); return {has:key=>keys.has(key),mark:key=>keys.add(key)}; };\n",
+      "truncated": false
+    },
+    {
+      "file": "src/transport.mjs",
+      "text": "export const recordingTransport = () => { const sent=[]; return {sent,send(recipient,payload) {sent.push({recipient,...payload});}}; };\n",
+      "truncated": false
+    }
+  ],
+  "note": "Lexical candidates, not guaranteed relevant. Inspect further as needed; choose targeted tests yourself."
+}

@@ -1,0 +1,176 @@
+{
+  "scope": "one exploratory correction task, three arms; no generalized token or subscription claim",
+  "order": [
+    "two-tier",
+    "silent-failures",
+    "normal"
+  ],
+  "calls": [
+    {
+      "arm": "two-tier",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 12.686,
+      "usage": {
+        "input_tokens": 69471,
+        "cached_input_tokens": 62336,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 509,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 7135,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 4,
+      "commands": [
+        "/bin/zsh -lc \"cat README.md; rg --files -g 'AGENTS.md' -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"'\"",
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check two-tier'",
+        "/bin/zsh -lc \"rg --files --hidden -g '\"'!.git/**'\"'; cat package.json; cat src/*; cat test/*\"",
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check two-tier'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "two-tier",
+          "run": 1,
+          "runtime": "v24.22.1",
+          "exitCode": 1,
+          "outputBytes": 3639,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "two-tier",
+          "run": 2,
+          "runtime": "v24.22.1",
+          "exitCode": 0,
+          "outputBytes": 1295,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 0,
+      "rawCheckOutputBytes": 4934,
+      "renderedCheckOutputBytes": 3520,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "two-tier.trace.jsonl"
+    },
+    {
+      "arm": "silent-failures",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 28.842,
+      "usage": {
+        "input_tokens": 85075,
+        "cached_input_tokens": 70528,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 576,
+        "reasoning_output_tokens": 0,
+        "uncached_input_tokens": 14547,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 5,
+      "commands": [
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check silent-failures'",
+        "/bin/zsh -lc \"pwd && rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!*lock*'\"' -g 'AGENTS.md' -g 'README.md' -g '*.js' -g '*.json'\"",
+        "/bin/zsh -lc \"cat README.md && rg --files --hidden -g '\"'!.git'\"' -g '\"'!node_modules'\"' && cat package.json\"",
+        "/bin/zsh -lc 'cat src/pricing.mjs && cat test/pricing.test.mjs && git status --short'",
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check silent-failures'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "silent-failures",
+          "run": 1,
+          "runtime": "v24.22.1",
+          "exitCode": 1,
+          "outputBytes": 3654,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "silent-failures",
+          "run": 2,
+          "runtime": "v24.22.1",
+          "exitCode": 0,
+          "outputBytes": 1297,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 0,
+      "rawCheckOutputBytes": 4951,
+      "renderedCheckOutputBytes": 2697,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "silent-failures.trace.jsonl"
+    },
+    {
+      "arm": "normal",
+      "requestedModel": "gpt-6.1-sol",
+      "exitCode": 0,
+      "durationSeconds": 15.503,
+      "usage": {
+        "input_tokens": 65677,
+        "cached_input_tokens": 56320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 551,
+        "reasoning_output_tokens": 7,
+        "uncached_input_tokens": 9357,
+        "turnsCompleted": 1
+      },
+      "toolCallsCompleted": 4,
+      "commands": [
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check normal'",
+        "/bin/zsh -lc \"pwd; rg --files -g '\"'!node_modules'\"' -g '\"'!package-lock.json'\"' -g '\"'!yarn.lock'\"'\"",
+        "/bin/zsh -lc \"cat README.md src/pricing.mjs package.json; rg --files --hidden -g AGENTS.md -g '\"'!node_modules'\"' -g '\"'!.git'\"'; git status --short\"",
+        "/bin/zsh -lc '/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/clean-runtime/runner.mjs check normal'"
+      ],
+      "checks": [
+        {
+          "action": "check",
+          "mode": "normal",
+          "run": 1,
+          "runtime": "v24.22.1",
+          "exitCode": 1,
+          "outputBytes": 3629,
+          "retainedTruncated": false
+        },
+        {
+          "action": "check",
+          "mode": "normal",
+          "run": 2,
+          "runtime": "v24.22.1",
+          "exitCode": 0,
+          "outputBytes": 1302,
+          "retainedTruncated": false
+        }
+      ],
+      "getLogCalls": 0,
+      "rawCheckOutputBytes": 4931,
+      "renderedCheckOutputBytes": 4931,
+      "oracle": {
+        "passed": true,
+        "visibleTestsIntact": true,
+        "sourceChanged": true,
+        "otherTrackedChanges": [],
+        "hiddenExitCode": 0,
+        "hiddenOutput": "hidden oracle passed: 9 cases",
+        "hiddenError": ""
+      },
+      "trace": "normal.trace.jsonl"
+    }
+  ]
+}

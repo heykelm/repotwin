@@ -1,0 +1,13 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      repoPath:
+        type: string
+        description: Optional path to the target Git repository
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "repotwin", "mcp", ...(config.repoPath ? [config.repoPath] : [])]
+    })

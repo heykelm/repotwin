@@ -1,0 +1,9 @@
+{
+  "run": 1,
+  "status": "failed",
+  "summary": "❌ FAILED: 1 failure detected in test execution.\nDiagnostic output:\n  /usr/local/bin/node: bad option: --test-reporter=spec",
+  "extractedFailures": [],
+  "logHandle": 1,
+  "retainedTruncated": false,
+  "getLog": "node /Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/runner.mjs get-log 1 <offset> <limit>"
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add MCP tools for best-effort task-specific source context and bounded follow-up reads. No token or cost saving has been established.
+- Add opt-in, local-only metadata metrics and an MCP report, with optional agent-reported feedback; provider tokens, costs and quota are not observed.
+
 ## 0.3.1
 
 - Retain bounded command logs for the active MCP session and retrieve them in pages with `repotwin_get_log`; opt in to shorter initial failure responses with `lazyLogs`.

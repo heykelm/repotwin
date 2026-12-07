@@ -1,0 +1,13 @@
+diff --git a/src/invoice.mjs b/src/invoice.mjs
+index d804b03..57c863d 100644
+--- a/src/invoice.mjs
++++ b/src/invoice.mjs
+@@ -3,7 +3,7 @@ import { discounted } from './coupon.mjs';
+ import { tax } from './tax.mjs';
+ import { delivery } from './delivery.mjs';
+ export function invoice(order) {
+- const lines = order.lines.map(line => { const base = subtotal(line); const net = discounted(base, order.couponPercent ?? 0); return {net, tax: tax(base, line.rate)}; });
++ const lines = order.lines.map(line => { const base = subtotal(line); const net = discounted(base, order.couponPercent ?? 0); return {net, tax: tax(net, line.rate)}; });
+  const net = lines.reduce((n,l) => n+l.net,0); const vat = lines.reduce((n,l) => n+l.tax,0);
+  return {net, tax:vat, total:net+vat+delivery(order)};
+ }

@@ -1,0 +1,65 @@
+  console.warn
+    [Email Service] Could not check emails_muted preference: offline
+
+      115 |       } catch (muteErr) {
+      116 |         // Non-blocking: if lookup fails, still send.
+    > 117 |         console.warn('[Email Service] Could not check emails_muted preference:', muteErr.message);
+          |                 ^
+      118 |       }
+      119 |     }
+      120 |
+
+      at sendEmail (src/services/email/index.js:117:17)
+      at Object.<anonymous> (__tests__/services/historicalOracle.private.test.js:9:108)
+
+  console.log
+    [Email Service] ✅ Email sent successfully to one@example.test, two@example.test (template: service-request-radar-review, messageId: fake)
+
+      at sendEmail (src/services/email/index.js:189:13)
+
+  console.log
+    [Email Service] ✅ Email sent successfully to one@example.test, two@example.test (template: service-request-radar-review, messageId: fake)
+
+      at sendEmail (src/services/email/index.js:189:13)
+
+  console.log
+    [Email Service] ✅ Email sent successfully to one@example.test (template: account-suspended, messageId: fake)
+
+      at sendEmail (src/services/email/index.js:189:13)
+
+(node:34729) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL __tests__/services/historicalOracle.private.test.js
+  ✕ lookup failure blocks every recipient (13 ms)
+  ✓ mixed recipients only sends to enabled recipients (1 ms)
+  ✓ critical account notice does not query preference (1 ms)
+
+  ● lookup failure blocks every recipient
+
+    expect(received).toMatchObject(expected)
+
+    - Expected  - 2
+    + Received  + 1
+
+      Object {
+    -   "error": "Email preference unavailable",
+    -   "success": false,
+    +   "success": true,
+      }
+
+       7 | beforeEach(()=>{query.mockReset();send.mockReset();send.mockResolvedValue({data:{id:'fake'},error:null});});
+       8 | const template='service-request-radar-review', data={reference:'#1003',url:'https://example.test/3'};
+    >  9 | test('lookup failure blocks every recipient',async()=>{query.mockRejectedValue(new Error('offline'));let r=await sendEmail({to:['one@example.test','two@example.test'],template,data});expect(r).toMatchObject({success:false,error:'Email preference unavailable'});expect(send).not.toHaveBeenCalled();});
+         |                                                                                                                                                                                                  ^
+      10 | test('mixed recipients only sends to enabled recipients',async()=>{query.mockResolvedValue({rows:[{email:'one@example.test',emails_muted:true},{email:'two@example.test',emails_muted:false}]});let r=await sendEmail({to:['one@example.test','two@example.test'],template,data});expect(r.success).toBe(true);expect(send).toHaveBeenCalledTimes(1);expect(send.mock.calls[0][0].to).toEqual(['two@example.test']);});
+      11 | test('critical account notice does not query preference',async()=>{query.mockRejectedValue(new Error('offline'));let r=await sendEmail({to:'one@example.test',template:'account-suspended',data:{artisanName:'Test',reason:'Test'}});expect(r.success).toBe(true);expect(query).not.toHaveBeenCalled();expect(send).toHaveBeenCalledTimes(1);});
+      12 |
+
+      at Object.<anonymous> (__tests__/services/historicalOracle.private.test.js:9:194)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 2 passed, 3 total
+Snapshots:   0 total
+Time:        0.091 s
+Ran all test suites within paths "__tests__/services/historicalOracle.private.test.js".
+

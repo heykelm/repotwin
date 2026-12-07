@@ -1,0 +1,148 @@
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 2 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.warn
+    [FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled
+
+      71 |     // Check if FCM is configured
+      72 |     if (!process.env.FIREBASE_SERVICE_ACCOUNT && !process.env.FIREBASE_SERVICE_ACCOUNT_BASE64) {
+    > 73 |       console.warn('[FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled');
+         |               ^
+      74 |       return false;
+      75 |     }
+      76 |
+
+      at initializeFCM (src/services/push.js:73:15)
+      at getFirebaseAdmin (src/services/push.js:56:20)
+      at notifyServiceRequestActivity (src/services/serviceRequestNotifications.js:292:27)
+      at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:24:3)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #99 (Plomberie) to 2 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 1 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 1 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 1 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 1 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 0 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 0 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 0 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.log
+    [notifyNewServiceRequest] Dispatching notifications for #7 (Plomberie) to 0 recipient(s)...
+
+      at notifyNewServiceRequest (src/services/serviceRequestNotifications.js:127:13)
+
+  console.warn
+    [FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled
+
+      71 |     // Check if FCM is configured
+      72 |     if (!process.env.FIREBASE_SERVICE_ACCOUNT && !process.env.FIREBASE_SERVICE_ACCOUNT_BASE64) {
+    > 73 |       console.warn('[FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled');
+         |               ^
+      74 |       return false;
+      75 |     }
+      76 |
+
+      at initializeFCM (src/services/push.js:73:15)
+      at getFirebaseAdmin (src/services/push.js:56:20)
+      at notifyServiceRequestActivity (src/services/serviceRequestNotifications.js:292:27)
+      at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:98:3)
+
+  console.warn
+    [FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled
+
+      71 |     // Check if FCM is configured
+      72 |     if (!process.env.FIREBASE_SERVICE_ACCOUNT && !process.env.FIREBASE_SERVICE_ACCOUNT_BASE64) {
+    > 73 |       console.warn('[FCM] FIREBASE_SERVICE_ACCOUNT not configured, push notifications disabled');
+         |               ^
+      74 |       return false;
+      75 |     }
+      76 |
+
+      at initializeFCM (src/services/push.js:73:15)
+      at getFirebaseAdmin (src/services/push.js:56:20)
+      at notifyServiceRequestActivity (src/services/serviceRequestNotifications.js:292:27)
+      at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:141:3)
+
+(node:93857) ExperimentalWarning: VM Modules is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+FAIL __tests__/services/serviceRequestNotifications.test.js
+  ✓ new request notifications carry no free-text need, address or contact in any channel (12 ms)
+  ✓ private activity targets only the requester and that conversation candidate, excluding sender (2 ms)
+  ✓ unqualified requests do not dispatch any notification
+  ✓ new request with postal code filters artisans to regional departments (1 ms)
+  ✓ unresolved request  notifies admins only without querying artisans (1 ms)
+  ✓ unresolved request Secret street notifies admins only without querying artisans (1 ms)
+  ✓ unresolved request 97100 Guadeloupe notifies admins only without querying artisans (1 ms)
+  ✓ unresolved request 99999 Unknown notifies admins only without querying artisans
+  ✓ Corsican request 20000 Ajaccio targets Corse without unlocated artisans (1 ms)
+  ✓ Corsican request 20200 Bastia targets Corse without unlocated artisans
+  ✓ Corsican request 2A targets Corse without unlocated artisans
+  ✓ Corsican request 2B targets Corse without unlocated artisans
+  ✓ client outgoing messages never queue email notifications to client contact_email (1 ms)
+  ✕ artisan incoming messages queue email notification to client contact_email (2 ms)
+
+  ● artisan incoming messages queue email notification to client contact_email
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "https://services.nicehub.app/demande/secret-token-42"
+    Received: "https://services.nicehub.app/intervention/42"
+
+      155 |   expect(emailPayload.data.artisanName).toBe('Plomberie Azur SAS');
+      156 |   expect(emailPayload.data.previewText).toBe('J arrive à 14h');
+    > 157 |   expect(emailPayload.data.trackUrl).toBe('https://services.nicehub.app/demande/secret-token-42');
+          |                                      ^
+      158 | });
+      159 |
+      160 |
+
+      at Object.<anonymous> (__tests__/services/serviceRequestNotifications.test.js:157:38)
+
+PASS __tests__/services/serviceRequestRules.test.js
+  ✓ visit and direct works are alternatives until an agreement selects a professional (1 ms)
+  ✓ action availability follows the dossier state for first offers and revisions (1 ms)
+  service request V1
+    ✓ client AC hypothesis is saved as an observation without invented price or diagnosis (1 ms)
+    ✓ artisan can request for a third party with a separate contact
+    ✓ unknown trade stays in admin qualification and incompatible specialty is rejected (1 ms)
+    ✓ visit agreement and works agreement are separate and exact-version (1 ms)
+    ✓ full visit → agreement → diagnosis → works proposal → second agreement sequence
+
+Test Suites: 1 failed, 1 passed, 2 total
+Tests:       1 failed, 20 passed, 21 total
+Snapshots:   0 total
+Time:        0.187 s
+Ran all test suites within paths "__tests__/services/serviceRequestNotifications.test.js", "__tests__/services/serviceRequestRules.test.js".

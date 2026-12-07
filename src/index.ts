@@ -238,11 +238,11 @@ function runAnalyze(repoPathArg?: string, options: AnalyzeOptions = {}) {
     console.log(chalk.bold.green(`\nHTML report generated: ${chalk.underline(reportPath)}`));
   }
 
-  console.log(chalk.bold.cyan('\n🚀 8. ACTIONS EN 1 CLIC :'));
+  console.log(chalk.bold.cyan('\n🚀 NEXT ACTIONS:'));
   console.log(`  • Generate an HTML report: ${chalk.bold.cyan('repotwin analyze --html')}`);
   console.log(`  • Preview the proposed instruction files: ${chalk.bold.yellow('repotwin fix')}`);
   console.log(`  • Apply after review: ${chalk.bold.yellow('repotwin fix --apply')}`);
-  console.log(`  • Tester dans un jumeau isolé : ${chalk.bold.yellow(`node dist/index.js twin create "${repoPath}"`)}\n`);
+  console.log(`  • Test in an isolated twin: ${chalk.bold.yellow(`repotwin twin create "${repoPath}"`)}\n`);
 }
 
 program
@@ -314,7 +314,7 @@ program
       console.log(`  • Modified    : ${twin.filesModified.join(', ')}`);
       console.log('Candidate created. Review its diff and run verification before applying.');
       console.log(chalk.gray(`Your main branch remains completely untouched.`));
-      console.log(`To clean up this twin later, run: node dist/index.js twin clean\n`);
+      console.log(`To clean up this twin later, run: repotwin twin clean\n`);
       return;
     }
 
@@ -459,7 +459,7 @@ program.command('verify [repoPath]')
             proposedFixes: recipe.summaryChanges,
             newAgentsMd: recipe.agentsMdContent
           }, reportPath);
-          console.log(chalk.bold.green(`\nRapport actualisé avec les preuves en direct : ${path.join(repoPath, 'repotwin-report.html')}`));
+          console.log(chalk.bold.green(`\nReport updated with live evidence: ${reportPath}`));
         } finally {
           cleanTwins(repoPath);
         }

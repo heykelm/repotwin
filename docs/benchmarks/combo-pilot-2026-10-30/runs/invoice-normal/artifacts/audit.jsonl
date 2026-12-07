@@ -1,0 +1,2 @@
+{"action":"check","mode":"normal","run":1,"selected":["test/invoice.test.mjs","test/primitives.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":1,"rawBytes":2165,"returnedBytes":2165}
+{"action":"check","mode":"normal","run":2,"selected":["test/invoice.test.mjs","test/primitives.test.mjs"],"fullSuite":true,"runtime":"v24.22.1","exitCode":0,"rawBytes":351,"returnedBytes":351}

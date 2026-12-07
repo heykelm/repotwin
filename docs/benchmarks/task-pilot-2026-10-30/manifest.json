@@ -1,0 +1,32 @@
+{
+  "temporaryRoot": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b",
+  "repos": {
+    "normal": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/normal",
+    "silent-failures": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/silent-failures",
+    "two-tier": "/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-task-pilot-v0e_em3b/two-tier"
+  },
+  "runnerSha256": "b418d3d21b381134148e18b7bd66db51a1d4c8ad374771570a8ac2555194172e",
+  "baselineCommit": "2ab78505ef97ad729ca25ec0a097788abc2531c4",
+  "visibleTestSha256": "5792296091c77c9d2b0061601fb12477da7338641738c44d41b72a61a1ce3e3f",
+  "visibleTestCount": 27,
+  "initialOracle": {
+    "passed": false,
+    "visibleTestsIntact": true,
+    "sourceChanged": false,
+    "otherTrackedChanges": [],
+    "hiddenExitCode": 1,
+    "hiddenOutput": "",
+    "hiddenError": "node:internal/modules/run_main:107\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    merchandiseCents: 7200,\n+   shippingCents: 0,\n+   totalCents: 7200\n-   shippingCents: 750,\n-   totalCents: 7950\n  }\n\n    at file:///Users/hmannai/Downloads/repotwin/docs/benchmarks/task-pilot-2026-10-30/tmp_873exco.mjs:17:53 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: { merchandiseCents: 7200, shippingCents: 0, totalCents: 7200 },\n  expected: { merchandiseCents: 7200, shippingCents: 750, totalCents: 7950 },\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\n\nNode.js v24.22.1\n"
+  },
+  "order": [
+    "normal",
+    "silent-failures",
+    "two-tier"
+  ],
+  "model": "gpt-6.1-sol",
+  "initialDiagnosticBytes": {
+    "normal": 3633,
+    "silent-failures": 2581,
+    "two-tier": 3031
+  }
+}

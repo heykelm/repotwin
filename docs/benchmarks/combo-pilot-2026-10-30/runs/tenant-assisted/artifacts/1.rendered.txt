@@ -1,0 +1,6 @@
+{
+  "run": 1,
+  "status": "failed",
+  "summary": "❌ FAILED: 2 failures detected in test execution.\n[Failure 1] Test: admin cannot read foreign document\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-assisted/test/documents.test.mjs:7\nError: Expected values to be strictly equal:\nDiff:\n  + actual - expected\n\n  + {\n  +   id: 'b',\n  +   ownerId: 'x',\n  +   tenantId: 'B',\n  +   visibility: 'shared'\n  + }\n  - null\n\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-assisted/test/documents.test.mjs:7:54)\n  at Test.runInAsyncScope (node:async_hooks:227:14)\n[Failure 2] Test: admin list is tenant scoped\nLocation: ///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-assisted/test/documents.test.mjs:8\nError: Expected values to be strictly deep-equal:\nDiff:\n  + actual - expected\n\nStack:\n  at TestContext.<anonymous> (file:///private/var/folders/wm/4dvh2_2j4153d_m4m9bgqtd88g4vlc/T/rt-combo-cckzv2l3/tenant-assisted/test/documents.test.mjs:8:47)\n  at Test.runInAsyncScope (node:async_hooks:227:14)",
+  "getLog": "/Users/hmannai/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin/node /Users/hmannai/Downloads/repotwin/docs/benchmarks/combo-pilot-2026-10-30/runner.mjs get-log 1 0 80"
+}

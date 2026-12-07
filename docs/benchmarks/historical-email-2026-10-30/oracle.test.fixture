@@ -1,0 +1,11 @@
+import { beforeAll,beforeEach,expect,jest,test } from '@jest/globals';
+const query=jest.fn(),send=jest.fn();
+jest.unstable_mockModule('../../src/config/database.js',()=>({db:{query}}));
+jest.unstable_mockModule('resend',()=>({Resend:class {constructor(){this.emails={send};}}}));
+let sendEmail;
+beforeAll(async()=>{process.env.RESEND_API_KEY='test-key';({sendEmail}=await import('../../src/services/email/index.js'));});
+beforeEach(()=>{query.mockReset();send.mockReset();send.mockResolvedValue({data:{id:'fake'},error:null});});
+const template='service-request-radar-review', data={reference:'#1003',url:'https://example.test/3'};
+test('lookup failure blocks every recipient',async()=>{query.mockRejectedValue(new Error('offline'));let r=await sendEmail({to:['one@example.test','two@example.test'],template,data});expect(r).toMatchObject({success:false,error:'Email preference unavailable'});expect(send).not.toHaveBeenCalled();});
+test('mixed recipients only sends to enabled recipients',async()=>{query.mockResolvedValue({rows:[{email:'one@example.test',emails_muted:true},{email:'two@example.test',emails_muted:false}]});let r=await sendEmail({to:['one@example.test','two@example.test'],template,data});expect(r.success).toBe(true);expect(send).toHaveBeenCalledTimes(1);expect(send.mock.calls[0][0].to).toEqual(['two@example.test']);});
+test('critical account notice does not query preference',async()=>{query.mockRejectedValue(new Error('offline'));let r=await sendEmail({to:'one@example.test',template:'account-suspended',data:{artisanName:'Test',reason:'Test'}});expect(r.success).toBe(true);expect(query).not.toHaveBeenCalled();expect(send).toHaveBeenCalledTimes(1);});
