@@ -1,7 +1,7 @@
 {
   "name": "repotwin",
   "mcpName": "io.github.heykelm/repotwin",
-  "version": "0.3.2-dev.0",
+  "version": "0.3.2",
   "description": "Empirical AI coding-agent harness & MCP server: audit repository instructions, verify changes in isolated Git worktrees, and compact test logs.",
   "type": "module",
   "bin": {
