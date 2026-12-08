@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.heykelm/repotwin",
+  "title": "RepoTwin",
+  "description": "Empirical AI coding-agent harness & MCP server: audits repository instructions, verifies changes in isolated Git worktrees, and compacts test logs.",
+  "version": "0.3.2-dev.0",
+  "repository": {
+    "source": "github",
+    "url": "https://github.com/heykelm/repotwin"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "repotwin",
+      "version": "0.3.2-dev.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
