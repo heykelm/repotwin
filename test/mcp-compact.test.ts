@@ -144,7 +144,7 @@ describe('MCP Compact & Token Efficiency Tools', () => {
     fs.writeFileSync(path.join(repo, 'package.json'), JSON.stringify({
       name: 'lazy-log-pkg',
       scripts: {
-        test: 'node -e "for(let i=0;i<1100;i++) console.log(\'Line \' + i + \' x\'.repeat(40)); console.error(\'FAIL test/auth.test.ts\\n  ● Auth > fail\\n    AssertionError: expected 500 to equal 200\\n      at test/auth.test.ts:20:5\\n\'); process.exit(1)"',
+        test: 'node -e "for(let i=0;i<1100;i++) console.log(\'Line \' + i + \' x\'.repeat(40)); console.error(\'FAIL test/auth.test.ts\\n  ● Auth > fail\\n    AssertionError: expected 500 to equal 200\\n      at test/auth.test.ts:20:5\\n\'); process.exitCode = 1"',
         lint: 'node -e "console.log(\'LINT_SUCCESS_SENTINEL\')"'
       }
     }, null, 2));
