@@ -2,6 +2,9 @@
 
 **Empirical AI coding-agent harness & MCP server: audit repository instructions, verify changes in isolated Git worktrees, and compact test logs.**
 
+[![npm version](https://img.shields.io/npm/v/repotwin.svg)](https://www.npmjs.com/package/repotwin)
+[![npm downloads](https://img.shields.io/npm/dm/repotwin.svg)](https://www.npmjs.com/package/repotwin)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-io.github.heykelm%2Frepotwin-6366f1.svg)](https://registry.modelcontextprotocol.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.12-brightgreen.svg)](package.json)
 [![OS](https://img.shields.io/badge/os-macOS%20%7C%20Windows%20%7C%20Linux-blue.svg)](#cross-platform--resource-efficiency)
